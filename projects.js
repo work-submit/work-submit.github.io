@@ -409,7 +409,8 @@ const directions = [
         tags: ['Vibe Coding', 'Computer Science', 'AI Agents'],
         cardHref: 'https://yuanxy92.github.io/sjtu-cs0502-vibe-coding/',
         links: [
-        { label: 'Course Page', href: 'https://yuanxy92.github.io/sjtu-cs0502-vibe-coding/', icon: 'fas fa-arrow-right' },
+        { label: 'Course Page', href: 'https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/', icon: 'fas fa-arrow-right' },
+        { label: 'Exam Review', href: 'https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/exam-review/', icon: 'fas fa-arrow-right' },
         ]
     },
     ];
