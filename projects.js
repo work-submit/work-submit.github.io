@@ -195,7 +195,7 @@ const directions = [
         fullTitle: 'Minchong Chen*, <b>Xiaoyun Yuan*</b><span style="font-size:1.6em; font-weight:bold;">&#9993;</span>, Minyu Cao, Jianing Zhang, Jun Zhang, Shuyang Liu<span style="font-size:1.6em; font-weight:bold;">&#9993;</span>, Xiaokang Yang',
         direction: 'ai-vision',
         directionLabel: 'Generative AI for Vision',
-        status: '<b style="color: #1a202c; border-bottom: 1.5px solid #438993; padding-bottom: 1px;">arXiv</b> 2026',
+        status: '<b style="color: #1a202c; border-bottom: 1.5px solid #438993; padding-bottom: 1px;">TPAMI</b> (Accepted)',
         image: './projects/BeyondFusion_fig/Fig1.png',
         summary: 'Self-aligned latent diffusion for calibration-free infrared super-resolution and infrared-visible fusion under mobile cross-modal misalignment.',
         tags: ['Infrared Imaging', 'Image Fusion', 'Diffusion', 'Cross-Modal Alignment'],
