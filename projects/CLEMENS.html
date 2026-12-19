@@ -1,0 +1,383 @@
+<style>
+  .clemens-table-wrapper {
+    margin: 1.25rem 0 1.8rem;
+    max-width: 100%;
+    overflow-x: auto;
+    width: 100%;
+  }
+
+  .clemens-table-caption {
+    color: #34475c;
+    font-weight: 700;
+    margin: 1.25rem 0 0.75rem;
+    text-align: center;
+  }
+
+  .clemens-table {
+    border-collapse: collapse;
+    font-size: 0.86rem;
+    min-width: 760px;
+    width: 100%;
+  }
+
+  .clemens-table th,
+  .clemens-table td {
+    border: 1px solid #dce8ef;
+    padding: 0.4rem 0.48rem;
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  .clemens-table th:first-child,
+  .clemens-table td:first-child {
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  .clemens-table thead th {
+    background: #f3f8fb;
+    color: #24364b;
+    font-weight: 750;
+  }
+
+  .clemens-table tbody tr:nth-child(even) {
+    background: #fafcfd;
+  }
+
+  .clemens-table .best {
+    color: #102a43;
+    font-weight: 800;
+  }
+
+  .clemens-table .second {
+    text-decoration: underline;
+    font-weight: 700;
+  }
+
+  .clemens-table .self-row td {
+    background: #eef8f9;
+    font-weight: 750;
+  }
+
+  .clemens-table--compact {
+    min-width: 560px;
+  }
+
+  .clemens-table--ablation {
+    min-width: 680px;
+  }
+
+  .clemens-bibtex {
+    background: #f7fafb;
+    border-radius: 14px;
+    overflow-x: auto;
+    padding: 1rem 1.25rem;
+  }
+
+  @media screen and (max-width: 768px) {
+    .clemens-table {
+      font-size: 0.78rem;
+    }
+  }
+</style>
+
+<section class="hero pact-hero clemens-hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <div class="pact-hero-panel">
+            <h1 class="title is-1 publication-title">CLEMENS: Controllable Learning for Multi-Degradation Image Restoration and Enhancement with Selectivity</h1>
+
+            <div class="is-size-5 publication-authors pact-author-list">
+              <span class="author-block">Qiyu Yang<sup>1</sup></span>
+              <span class="author-block">Fayang Liu<sup>1</sup></span>
+              <span class="author-block">Tingyu Yang<sup>1</sup></span>
+              <span class="author-block">Yuchen Zhang<sup>1</sup></span>
+              <span class="author-block">Yuan Cheng<sup>1</sup></span>
+              <span class="author-block"><a href="https://xiaoyunyuan.net/">Xiaoyun Yuan</a><sup>1,*</sup></span>
+            </div>
+
+            <div class="is-size-5 publication-authors">
+              <span class="author-block"><sup>1</sup>MoE Key Lab of Artificial Intelligence, Institute of AI, School of Computer Science, Shanghai Jiao Tong University</span><br>
+              <span class="author-block"><sup>*</sup>Corresponding author</span><br>
+              <span class="author-block"><a href="mailto:yuanxiaoyun@sjtu.edu.cn">yuanxiaoyun@sjtu.edu.cn</a></span>
+            </div>
+
+            <div class="is-size-4 publication-title">
+              <span class="pact-venue">arXiv 2026</span>
+            </div>
+
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <span class="link-block">
+                  <a href="https://arxiv.org/abs/2612.12441" class="external-link button is-normal is-rounded is-dark" target="_blank" rel="noopener noreferrer">
+                    <span class="icon"><i class="ai ai-arxiv"></i></span>
+                    <span>arXiv</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="https://arxiv.org/pdf/2612.12441" class="external-link button is-normal is-rounded is-dark" target="_blank" rel="noopener noreferrer">
+                    <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                    <span>PDF</span>
+                  </a>
+                </span>
+              </div>
+            </div>
+
+            <figure class="pact-teaser">
+              <img src="./projects/CLEMENS_fig/teaser.webp" alt="Selective and strength-controllable restoration with CLEMENS">
+              <figcaption><strong>Selective and strength-controllable restoration with CLEMENS.</strong> Top: joint or selective removal of haze and snow. Bottom: β controls the selected degradation from enhancement (β &lt; 0), through preservation (β = 0), to removal (β = 1), while retaining the other degradation.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pact-section" id="overview">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Overview</h2>
+        <div class="content has-text-justified">
+          <p>
+            CLEMENS extends all-in-one image restoration to selective, strength-adjustable correction of compound degradations. A decompose–recompose design separates the input into a coarse background estimate and a residual degradation pattern, then uses a pretrained one-step diffusion model to reconstruct the clean image. Multi-mode training with classifier-free guidance controls which degradation is removed and how strongly, while gated skip connections preserve structure and texture.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pact-section" id="method">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Method</h2>
+        <div class="content has-text-justified">
+          <p>
+            A frozen all-in-one separator produces a background estimate and a degradation residual. A reference-guided one-step diffusion model recomposes the result under positive/negative prompts, and classifier-free guidance with weight β interpolates both latent predictions and gated VAE skip features for continuous removal strength control.
+          </p>
+        </div>
+
+        <figure class="pact-figure">
+          <img src="./projects/CLEMENS_fig/framework.webp" alt="Overview of the CLEMENS framework">
+          <figcaption><strong>Overview of CLEMENS.</strong> Component separation provides background and degradation views; one-step diffusion with positive/negative modes and CFG fusion enables selective, strength-controllable restoration; gated VAE skip connections recover spatial detail.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pact-section" id="control">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Selective and Strength-Controllable Removal</h2>
+        <div class="content has-text-justified">
+          <p>
+            On CCDD-11, CLEMENS removes only the requested degradation while preserving non-target haze and scene structures, with continuous strength control through β.
+          </p>
+        </div>
+
+        <figure class="pact-figure">
+          <img src="./projects/CLEMENS_fig/selective.webp" alt="Selective degradation removal on CCDD-11 compared with CURE">
+          <figcaption><strong>Selective degradation removal on CCDD-11.</strong> CLEMENS removes snow while preserving non-target haze and scene structures, unlike CURE which either erases non-target appearance or leaves residual snow.</figcaption>
+        </figure>
+
+        <div class="clemens-table-caption">Selective degradation removal on CCDD-11.</div>
+        <div class="clemens-table-wrapper">
+          <table class="clemens-table clemens-table--compact" aria-label="Selective degradation removal on CCDD-11">
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>CLIP-IQA ↑</th>
+                <th>MUSIQ ↑</th>
+                <th>LIQE ↑</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>CURE</td>
+                <td>0.5465</td>
+                <td>58.68</td>
+                <td>2.734</td>
+              </tr>
+              <tr class="self-row">
+                <td>CLEMENS (Ours)</td>
+                <td class="best">0.6088</td>
+                <td class="best">63.09</td>
+                <td class="best">3.189</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pact-section" id="results">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Results</h2>
+        <div class="content has-text-justified">
+          <p>
+            <strong>WeatherBench:</strong> best PSNR/SSIM on all three tasks (avg. 32.58 dB / 0.884). <strong>CDD-11:</strong> best perceptual quality on all five metrics with 29.96 dB PSNR and 0.8861 SSIM.
+          </p>
+        </div>
+
+        <div class="clemens-table-caption">Quantitative comparison on WeatherBench.</div>
+        <div class="clemens-table-wrapper">
+          <table class="clemens-table" aria-label="Quantitative comparison on WeatherBench">
+            <thead>
+              <tr>
+                <th rowspan="2">Method</th>
+                <th colspan="2">Dehazing</th>
+                <th colspan="2">Deraining</th>
+                <th colspan="2">Desnowing</th>
+                <th colspan="2">Average</th>
+              </tr>
+              <tr>
+                <th>PSNR ↑</th><th>SSIM ↑</th>
+                <th>PSNR ↑</th><th>SSIM ↑</th>
+                <th>PSNR ↑</th><th>SSIM ↑</th>
+                <th>PSNR ↑</th><th>SSIM ↑</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>NeRD-Rain</td><td>21.52</td><td>0.718</td><td>35.74</td><td>0.950</td><td>28.87</td><td>0.851</td><td>28.71</td><td>0.840</td></tr>
+              <tr><td>MPRNet</td><td>23.27</td><td>0.739</td><td>36.14</td><td>0.954</td><td>29.18</td><td>0.860</td><td>29.53</td><td>0.851</td></tr>
+              <tr><td>Restormer</td><td>19.30</td><td>0.687</td><td>34.49</td><td>0.945</td><td>27.95</td><td>0.836</td><td>27.25</td><td>0.823</td></tr>
+              <tr><td>AirNet</td><td>20.94</td><td>0.705</td><td>33.59</td><td>0.942</td><td>22.06</td><td>0.780</td><td>25.53</td><td>0.809</td></tr>
+              <tr><td>PromptIR</td><td>21.11</td><td>0.713</td><td>34.54</td><td>0.944</td><td>27.93</td><td>0.836</td><td>27.86</td><td>0.831</td></tr>
+              <tr><td>DiffUIR</td><td>22.74</td><td>0.744</td><td>35.93</td><td>0.955</td><td>29.50</td><td class="second">0.870</td><td>29.39</td><td>0.856</td></tr>
+              <tr><td>AdaIR</td><td>23.08</td><td>0.731</td><td>34.87</td><td>0.946</td><td>28.44</td><td>0.837</td><td>28.80</td><td>0.838</td></tr>
+              <tr><td>ExDA</td><td>23.74</td><td>0.739</td><td>35.86</td><td>0.946</td><td>29.42</td><td>0.868</td><td>29.68</td><td>0.851</td></tr>
+              <tr><td>UMWIR-Net</td><td class="second">25.09</td><td class="second">0.761</td><td>37.17</td><td>0.958</td><td>29.90</td><td>0.864</td><td>30.72</td><td>0.861</td></tr>
+              <tr><td>DACG</td><td>25.05</td><td class="second">0.761</td><td class="second">37.81</td><td class="second">0.964</td><td class="second">30.14</td><td>0.868</td><td class="second">31.00</td><td class="second">0.864</td></tr>
+              <tr class="self-row">
+                <td>CLEMENS (Ours)</td>
+                <td class="best">27.59</td><td class="best">0.794</td>
+                <td class="best">39.01</td><td class="best">0.968</td>
+                <td class="best">31.14</td><td class="best">0.891</td>
+                <td class="best">32.58</td><td class="best">0.884</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="pact-figure">
+          <img src="./projects/CLEMENS_fig/weatherbench.webp" alt="Qualitative comparisons on the WeatherBench dataset">
+          <figcaption><strong>Qualitative comparisons on WeatherBench.</strong> Real haze, rain, and snow scenes; red boxes indicate zoomed-in regions.</figcaption>
+        </figure>
+
+        <div class="clemens-table-caption">Quantitative comparison on CDD-11.</div>
+        <div class="clemens-table-wrapper">
+          <table class="clemens-table" aria-label="Quantitative comparison on CDD-11">
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>PSNR ↑</th>
+                <th>SSIM ↑</th>
+                <th>LPIPS ↓</th>
+                <th>DISTS ↓</th>
+                <th>MUSIQ ↑</th>
+                <th>CLIP-IQA ↑</th>
+                <th>MANIQA ↑</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>AirNet</td><td>23.75</td><td>0.8140</td><td>0.2117</td><td>0.1493</td><td>64.32</td><td>0.6103</td><td>0.5506</td></tr>
+              <tr><td>WeatherDiff</td><td>22.49</td><td>0.7985</td><td>0.1933</td><td>0.1324</td><td>65.93</td><td>0.4635</td><td>0.6038</td></tr>
+              <tr><td>PromptIR</td><td>25.90</td><td>0.8499</td><td>0.1600</td><td>0.1171</td><td>65.91</td><td>0.6340</td><td>0.5814</td></tr>
+              <tr><td>MoCE-IR-S</td><td>29.04</td><td>0.8829</td><td>0.1180</td><td>0.0846</td><td>68.69</td><td>0.6240</td><td>0.6262</td></tr>
+              <tr><td>DACG</td><td class="best">30.71</td><td class="best">0.8923</td><td>0.1050</td><td>0.0734</td><td class="second">69.24</td><td>0.6407</td><td class="second">0.6379</td></tr>
+              <tr><td>OneRestore</td><td>28.72</td><td>0.8821</td><td class="second">0.0893</td><td class="second">0.0705</td><td>68.62</td><td class="second">0.6914</td><td>0.6342</td></tr>
+              <tr class="self-row">
+                <td>CLEMENS (Ours)</td>
+                <td class="second">29.96</td><td class="second">0.8861</td>
+                <td class="best">0.0706</td><td class="best">0.0497</td>
+                <td class="best">70.60</td><td class="best">0.7138</td><td class="best">0.6623</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="pact-figure">
+          <img src="./projects/CLEMENS_fig/cdd11.webp" alt="Qualitative comparisons on the CDD-11 dataset">
+          <figcaption><strong>Qualitative comparisons on CDD-11.</strong> Red boxes indicate zoomed-in regions for detailed comparison.</figcaption>
+        </figure>
+
+        <figure class="pact-figure">
+          <img src="./projects/CLEMENS_fig/aio5.webp" alt="Qualitative comparisons in the AIO5 setting">
+          <figcaption><strong>Qualitative comparisons in the AIO5 setting.</strong> Noise, blur, and low-light restoration; red boxes indicate zoomed-in regions.</figcaption>
+        </figure>
+
+        <figure class="pact-figure">
+          <img src="./projects/CLEMENS_fig/radar.webp" alt="Perceptual quality comparison on AIO3 and AIO5">
+          <figcaption><strong>Perceptual quality comparison on AIO3 (left) and AIO5 (right).</strong> Larger radii indicate better relative performance.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pact-section" id="ablation">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Ablation</h2>
+
+        <div class="clemens-table-caption">Ablation study on AIO3.</div>
+        <div class="clemens-table-wrapper">
+          <table class="clemens-table clemens-table--ablation" aria-label="Ablation study on AIO3">
+            <thead>
+              <tr>
+                <th>Separator</th>
+                <th>Skip</th>
+                <th>PSNR ↑</th>
+                <th>SSIM ↑</th>
+                <th>LPIPS ↓</th>
+                <th>DISTS ↓</th>
+                <th>CLIP-IQA ↑</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>BioIR-3D</td><td>Plain</td><td>31.92</td><td>0.9116</td><td>0.0481</td><td>0.0503</td><td>0.6874</td></tr>
+              <tr><td>DACG-IR</td><td>Gated NAF</td><td>32.32</td><td>0.9143</td><td>0.0468</td><td>0.0501</td><td class="best">0.6972</td></tr>
+              <tr class="self-row"><td>BioIR-3D</td><td>Gated NAF</td><td class="best">32.50</td><td class="best">0.9154</td><td class="best">0.0462</td><td class="best">0.0485</td><td>0.6958</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="pact-figure">
+          <img src="./projects/CLEMENS_fig/ablation.webp" alt="CLEMENS outputs with different separators on AIO3">
+          <figcaption><strong>CLEMENS outputs with different separators on AIO3.</strong> Deraining (top) and denoising (bottom) using BioIR-3D and DACG-IR.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pact-section" id="BibTeX">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths content">
+        <h2 class="title">BibTeX</h2>
+        <pre class="clemens-bibtex"><code>@misc{yang2026clemens,
+  title={CLEMENS: Controllable Learning for Multi-Degradation Image Restoration and Enhancement with Selectivity},
+  author={Yang, Qiyu and Liu, Fayang and Yang, Tingyu and Zhang, Yuchen and Cheng, Yuan and Yuan, Xiaoyun},
+  year={2026},
+  eprint={2612.12441},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2612.12441}
+}</code></pre>
+      </div>
+    </div>
+  </div>
+</section>

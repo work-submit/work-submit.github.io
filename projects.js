@@ -1,4 +1,8 @@
 const contentPaths = {
+        'ledet': './projects/LeDet.html?v=20261219-concise',
+        'Ledet': './projects/LeDet.html?v=20261219-concise',
+        'clemens': './projects/CLEMENS.html?v=20261219-concise',
+        'Clemens': './projects/CLEMENS.html?v=20261219-concise',
         'pags': './projects/PAGS.html?v=20260825',
         'PAGS': './projects/PAGS.html?v=20260825',
         'fsdvs': './projects/FS_DVS.html',
@@ -62,9 +66,24 @@ const directions = [
     const projects = [
     // Intelligent Imaging
     {
+        id: 'ledet',
+        title: 'LeDet: Low-Latency Event-Wise Detection of Small Objects',
+        fullTitle: 'Feiyu Ji, Tianxiang Huang, Xiaojun Wei, Lei Han, Mengqi Ji, Xiaokang Yang, <b>Xiaoyun Yuan</b><span class="corresponding-mark">&#9993;</span>',
+        direction: 'intelligent-imaging',
+        directionLabel: 'Intelligent Imaging',
+        status: '<b style="color: #1a202c; border-bottom: 1.5px solid #438993; padding-bottom: 1px;">arXiv</b> 2026',
+        image: './projects/LeDet_fig/teaser.webp',
+        summary: 'Event-wise small-object detection with local temporal encoding and time-aware gated memory, reaching 22 μs latency with only 0.16M parameters.',
+        tags: ['Event Camera', 'Small-Object Detection', 'Asynchronous Vision'],
+        links: [
+        { label: 'Project', href: './index.html?project=ledet', icon: 'fas fa-arrow-right' },
+        { label: 'arXiv', href: 'https://arxiv.org/abs/2612.12418', icon: 'ai ai-arxiv' }
+        ]
+    },
+    {
         id: 'pags',
         title: 'PAGS: Autofocusing Photoacoustic Tomography via Speed-of-Sound-Adaptive Gaussian Splatting',
-        fullTitle: 'Jiarui Ge, Jintao Ma, Bangxu Fan, Jinyan Zhang, Xiaokang Yang, Shuai Na<span style="font-size:1.6em; font-weight:bold;">&#9993;</span>, <b>Xiaoyun Yuan</b><span style="font-size:1.6em; font-weight:bold;">&#9993;</span>',
+        fullTitle: 'Jiarui Ge, Jintao Ma, Bangxu Fan, Jinyan Zhang, Xiaokang Yang, Shuai Na<span class="corresponding-mark">&#9993;</span>, <b>Xiaoyun Yuan</b><span class="corresponding-mark">&#9993;</span>',
         direction: 'intelligent-imaging',
         directionLabel: 'Photoacoustic Tomography',
         status: '<b style="color: #1a202c; border-bottom: 1.5px solid #438993; padding-bottom: 1px;">arXiv</b> 2026',
@@ -80,7 +99,7 @@ const directions = [
     {
         id: 'fsdvs',
         title: 'FS-DVS: A Frequency-Selective Dynamic Visual Sensing Paradigm for Enhancing Information Completeness',
-        fullTitle: 'Feiyu Ji, Xiaokang Yang, <b>Xiaoyun Yuan</b><span style="font-size:1.6em; font-weight:bold;">✉</span>',
+        fullTitle: 'Feiyu Ji, Xiaokang Yang, <b>Xiaoyun Yuan</b><span class="corresponding-mark">✉</span>',
         direction: 'intelligent-imaging',
         directionLabel: 'Intelligent Imaging',
         status: '<b style="color: #1a202c; border-bottom: 1.5px solid #438993; padding-bottom: 1px;">arXiv</b> 2026',
@@ -95,7 +114,7 @@ const directions = [
     {
         id: 'SkinSight',
         title: 'A skin-conformal rigid-in-soft array-based imaging system',
-        fullTitle: '<b>Xiaoyun Yuan*</b>, Jianing Zhang*, Youhai Liu, Yichen Wang, Lu Fang<span style="font-size:1.6em; font-weight:bold;">✉</span>',
+        fullTitle: '<b>Xiaoyun Yuan*</b>, Jianing Zhang*, Youhai Liu, Yichen Wang, Lu Fang<span class="corresponding-mark">✉</span>',
         direction: 'intelligent-imaging',
         directionLabel: 'Intelligent Imaging',
         status: '<b style="color: #1a202c; border-bottom: 1.5px solid #438993; padding-bottom: 1px;">Nature Communications</b> 2026',
@@ -110,7 +129,7 @@ const directions = [
     {
         id: 'brainpact',
         title: 'Massively parallel functional photoacoustic computed tomography of the human brain',
-        fullTitle: 'Shuai Na*, Jonathan J. Russin*, Li Lin*, <b>Xiaoyun Yuan*</b>, Peng Hu, Kay B. Jann, Lirong Yan, Konstantin Maslov, Junhui Shi, Danny J. Wang, Charles Y. Liu<span style="font-size:1.6em; font-weight:bold;">✉</span>, Lihong V. Wang<span style="font-size:1.6em; font-weight:bold;">✉</span>',
+        fullTitle: 'Shuai Na*, Jonathan J. Russin*, Li Lin*, <b>Xiaoyun Yuan*</b>, Peng Hu, Kay B. Jann, Lirong Yan, Konstantin Maslov, Junhui Shi, Danny J. Wang, Charles Y. Liu<span class="corresponding-mark">✉</span>, Lihong V. Wang<span class="corresponding-mark">✉</span>',
         direction: 'intelligent-imaging',
         directionLabel: 'Photoacoustic Computed Tomography',
         status: '<b style="color: #1a202c; border-bottom: 1.5px solid #438993; padding-bottom: 1px;">Nature Biomedical Engineering</b> 2022',
@@ -125,7 +144,7 @@ const directions = [
     {
         id: 'unstructuredcam',
         title: 'A modular hierarchical array camera',
-        fullTitle: '<b>Xiaoyun Yuan*</b>, Mengqi Ji*, Jiamin Wu, David J. Brady, Qionghai Dai, Lu Fang<span style="font-size:1.6em; font-weight:bold;">✉</span>',
+        fullTitle: '<b>Xiaoyun Yuan*</b>, Mengqi Ji*, Jiamin Wu, David J. Brady, Qionghai Dai, Lu Fang<span class="corresponding-mark">✉</span>',
         direction: 'intelligent-imaging',
         directionLabel: 'Gigapixel Imaging',
         status: '<b style="color: #1a202c; border-bottom: 1.5px solid #438993; padding-bottom: 1px;">Light: Science & Applications</b> 2021',
@@ -140,7 +159,7 @@ const directions = [
     {
         id: 'rafael',
         title: 'Integrated lithium niobate photonics for sub-ångström snapshot spectroscopy',
-        fullTitle: 'Zhiyang Yao*, Shuyang Liu*, Yingce Wang*, <b>Xiaoyun Yuan</b>, Lu Fang<span style="font-size:1.6em; font-weight:bold;">✉</span>',
+        fullTitle: 'Zhiyang Yao*, Shuyang Liu*, Yingce Wang*, <b>Xiaoyun Yuan</b>, Lu Fang<span class="corresponding-mark">✉</span>',
         direction: 'intelligent-imaging',
         directionLabel: 'Hyperspectral Imaging',
         status: '<b style="color: #1a202c; border-bottom: 1.5px solid #438993; padding-bottom: 1px;">Nature</b> 2025',
@@ -154,9 +173,24 @@ const directions = [
     
     // Generative AI for Vision
     {
+        id: 'clemens',
+        title: 'CLEMENS: Controllable Learning for Multi-Degradation Image Restoration and Enhancement with Selectivity',
+        fullTitle: 'Qiyu Yang, Fayang Liu, Tingyu Yang, Yuchen Zhang, Yuan Cheng, <b>Xiaoyun Yuan</b><span class="corresponding-mark">&#9993;</span>',
+        direction: 'ai-vision',
+        directionLabel: 'Generative AI for Vision',
+        status: '<b style="color: #1a202c; border-bottom: 1.5px solid #438993; padding-bottom: 1px;">arXiv</b> 2026',
+        image: './projects/CLEMENS_fig/teaser.webp',
+        summary: 'Selective, strength-controllable multi-degradation image restoration via a decompose-recompose design with one-step diffusion and classifier-free guidance.',
+        tags: ['Image Restoration', 'Diffusion', 'Controllable Restoration'],
+        links: [
+        { label: 'Project', href: './index.html?project=clemens', icon: 'fas fa-arrow-right' },
+        { label: 'arXiv', href: 'https://arxiv.org/abs/2612.12441', icon: 'ai ai-arxiv' }
+        ]
+    },
+    {
         id: 'lucid',
         title: 'LUCID: Learning Unified Control for Image Deflaring and Exposure Mastery in Nighttime Photography',
-        fullTitle: 'Tingyu Yang, Yuan Cheng, <b>Xiaoyun Yuan</b><span style="font-size:1.6em; font-weight:bold;">✉</span>',
+        fullTitle: 'Tingyu Yang, Yuan Cheng, <b>Xiaoyun Yuan</b><span class="corresponding-mark">✉</span>',
         direction: 'ai-vision',
         directionLabel: 'Generative AI for Vision',
         status: '<b style="color: #1a202c; border-bottom: 1.5px solid #438993; padding-bottom: 1px;">Siggraph</b> 2026',
@@ -175,7 +209,7 @@ const directions = [
     {
         id: '3m-ti',
         title: 'High-Quality Mobile Thermal Imaging via Calibration-free Multi-Camera Cross-Modal Diffusion',
-        fullTitle: 'Minchong Chen*, <b>Xiaoyun Yuan*</b><span style="font-size:1.6em; font-weight:bold;">✉</span>, Junzhe Wan, Jianing Zhang, Jun Zhang',
+        fullTitle: 'Minchong Chen*, <b>Xiaoyun Yuan*</b><span class="corresponding-mark">✉</span>, Junzhe Wan, Jianing Zhang, Jun Zhang',
         direction: 'ai-vision',
         directionLabel: 'Generative AI for Vision',
         status: '<b style="color: #1a202c; border-bottom: 1.5px solid #438993; padding-bottom: 1px;">CVPR</b> 2026',
@@ -192,7 +226,7 @@ const directions = [
     {
         id: 'beyondfusion',
         title: 'BeyondFusion: Self-Aligned Latent Diffusion for Calibration-Free Infrared Super-Resolution and Infrared-Visible Fusion',
-        fullTitle: 'Minchong Chen*, <b>Xiaoyun Yuan*</b><span style="font-size:1.6em; font-weight:bold;">&#9993;</span>, Minyu Cao, Jianing Zhang, Jun Zhang, Shuyang Liu<span style="font-size:1.6em; font-weight:bold;">&#9993;</span>, Xiaokang Yang',
+        fullTitle: 'Minchong Chen*, <b>Xiaoyun Yuan*</b><span class="corresponding-mark">&#9993;</span>, Minyu Cao, Jianing Zhang, Jun Zhang, Shuyang Liu<span class="corresponding-mark">&#9993;</span>, Xiaokang Yang',
         direction: 'ai-vision',
         directionLabel: 'Generative AI for Vision',
         status: '<b style="color: #1a202c; border-bottom: 1.5px solid #438993; padding-bottom: 1px;">TPAMI</b> (Accepted)',
@@ -209,7 +243,7 @@ const directions = [
     {
     id: 'engram-e2vid',
     title: 'Engram-E2VID: Reference-Based Event-to-Video Reconstruction via Generative Activation of Appearance Engrams',
-    fullTitle: 'Feiyu Ji, Xiang Li, Hao Ma, Tianxiang Huang, Qingxin Lu, Mengqi Ji, Lei Han, Xiaokang Yang, <b>Xiaoyun Yuan</b><span style="font-size:1.6em; font-weight:bold;">&#9993;</span>',
+    fullTitle: 'Feiyu Ji, Xiang Li, Hao Ma, Tianxiang Huang, Qingxin Lu, Mengqi Ji, Lei Han, Xiaokang Yang, <b>Xiaoyun Yuan</b><span class="corresponding-mark">&#9993;</span>',
     direction: 'ai-vision',
     directionLabel: 'Generative AI for Vision',
     status: '<b style="color: #1a202c; border-bottom: 1.5px solid #438993; padding-bottom: 1px;">arXiv</b> 2026',
@@ -225,7 +259,7 @@ const directions = [
     {
         id: 'shareverse',
         title: 'ShareVerse: Multi-Agent Consistent Video Generation for Shared World Modeling',
-        fullTitle: 'Jiayi Zhu, Jianing Zhang, Yiying Yang, Wei Cheng, <b>Xiaoyun Yuan</b><span style="font-size:1.6em; font-weight:bold;">✉</span>',
+        fullTitle: 'Jiayi Zhu, Jianing Zhang, Yiying Yang, Wei Cheng, <b>Xiaoyun Yuan</b><span class="corresponding-mark">✉</span>',
         direction: 'ai-vision',
         directionLabel: 'Generative AI for Vision',
         status: '<b style="color: #1a202c; border-bottom: 1.5px solid #438993; padding-bottom: 1px;">arXiv</b> 2026',
@@ -243,7 +277,7 @@ const directions = [
     {
         id: 'dmdiff',
         title: 'Degradation-Modeled Multipath Diffusion for Tunable Metalens Photography',
-        fullTitle: 'Jianing Zhang, Jiayi Zhu, Feiyu Ji, Xiaokang Yang, <b>Xiaoyun Yuan</b><span style="font-size:1.6em; font-weight:bold;">✉</span>',
+        fullTitle: 'Jianing Zhang, Jiayi Zhu, Feiyu Ji, Xiaokang Yang, <b>Xiaoyun Yuan</b><span class="corresponding-mark">✉</span>',
         direction: 'ai-vision',
         directionLabel: 'Generative AI for Vision',
         status: '<b style="color: #1a202c; border-bottom: 1.5px solid #438993; padding-bottom: 1px;">ICCV</b> 2025',
@@ -259,7 +293,7 @@ const directions = [
     {
         id: 'gbr',
         title: 'GBR: Generative Bundle Refinement for High-fidelity Gaussian Splatting with Enhanced Mesh Reconstruction',
-        fullTitle: 'Jianing Zhang, Yuchao Zheng, Ziwei Li, Qionghai Dai, <b>Xiaoyun Yuan</b><span style="font-size:1.6em; font-weight:bold;">✉</span>',
+        fullTitle: 'Jianing Zhang, Yuchao Zheng, Ziwei Li, Qionghai Dai, <b>Xiaoyun Yuan</b><span class="corresponding-mark">✉</span>',
         direction: 'ai-vision',
         directionLabel: 'Generative AI for Gaussian Splatting',
         status: '<b style="color: #1a202c; border-bottom: 1.5px solid #438993; padding-bottom: 1px;">IEEE TCSVT</b> 2025',
@@ -277,7 +311,7 @@ const directions = [
     {
         id: 'Dante',
         title: 'Training large-scale optoelectronic neural networks with dual-neuron optical-artificial learning',
-        fullTitle: '<b>Xiaoyun Yuan</b>, Yong Wang, Zhihao Xu, Tiankuang Zhou, Lu Fang<span style="font-size:1.6em; font-weight:bold;">✉</span>',
+        fullTitle: '<b>Xiaoyun Yuan</b>, Yong Wang, Zhihao Xu, Tiankuang Zhou, Lu Fang<span class="corresponding-mark">✉</span>',
         direction: 'ai-optics',
         directionLabel: 'Optical Neural Networks',
         status: '<b style="color: #1a202c; border-bottom: 1.5px solid #438993; padding-bottom: 1px;">Nature Communications</b> 2023',
@@ -293,7 +327,7 @@ const directions = [
     {
         id: 'Monet',
         title: 'A multichannel optical computing architecture for advanced machine vision',
-        fullTitle: 'Zhihao Xu*, <b>Xiaoyun Yuan*</b>, Tiankuang Zhou, Lu Fang<span style="font-size:1.6em; font-weight:bold;">✉</span>',
+        fullTitle: 'Zhihao Xu*, <b>Xiaoyun Yuan*</b>, Tiankuang Zhou, Lu Fang<span class="corresponding-mark">✉</span>',
         direction: 'ai-optics',
         directionLabel: 'Optical Neural Networks',
         status: '<b style="color: #1a202c; border-bottom: 1.5px solid #438993; padding-bottom: 1px;">Light: Science & Applications</b> 2022',
@@ -309,7 +343,7 @@ const directions = [
     {
         id: 'metalens-dataset',
         title: 'Metalens Dataset',
-        fullTitle: '<b>Xiaoyun Yuan</b><span style="font-size:1.6em; font-weight:bold;">✉</span>',
+        fullTitle: '<b>Xiaoyun Yuan</b><span class="corresponding-mark">✉</span>',
         direction: 'datasets',
         directionLabel: 'Metalens Datasets',
         status: 'Image Reconstruction',
@@ -325,7 +359,7 @@ const directions = [
     {
         id: 'vir-dataset',
         title: 'Visual-Infrared Dataset for Mobile Computational Imaging',
-        fullTitle: '<b>Xiaoyun Yuan</b><span style="font-size:1.6em; font-weight:bold;">✉</span>',
+        fullTitle: '<b>Xiaoyun Yuan</b><span class="corresponding-mark">✉</span>',
         direction: 'datasets',
         directionLabel: 'Mobile Vis-IR Datasets',
         status: 'Image Fusion and Reconstruction',

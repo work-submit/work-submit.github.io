@@ -1,0 +1,316 @@
+<style>
+  .ledet-table-wrapper {
+    margin: 1.25rem 0 1.8rem;
+    max-width: 100%;
+    overflow-x: auto;
+    width: 100%;
+  }
+
+  .ledet-table-caption {
+    color: #34475c;
+    font-weight: 700;
+    margin: 1.25rem 0 0.75rem;
+    text-align: center;
+  }
+
+  .ledet-table {
+    border-collapse: collapse;
+    font-size: 0.84rem;
+    min-width: 760px;
+    width: 100%;
+  }
+
+  .ledet-table th,
+  .ledet-table td {
+    border: 1px solid #dce8ef;
+    padding: 0.36rem 0.42rem;
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  .ledet-table th:first-child,
+  .ledet-table td:first-child {
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  .ledet-table thead th {
+    background: #f3f8fb;
+    color: #24364b;
+    font-weight: 750;
+  }
+
+  .ledet-table tbody tr:nth-child(even) {
+    background: #fafcfd;
+  }
+
+  .ledet-table .best {
+    color: #102a43;
+    font-weight: 800;
+  }
+
+  .ledet-table .second {
+    text-decoration: underline;
+    font-weight: 700;
+  }
+
+  .ledet-table .self-row td {
+    background: #eef8f9;
+    font-weight: 750;
+  }
+
+  .ledet-table--ablation {
+    min-width: 600px;
+  }
+
+  .ledet-bibtex {
+    background: #f7fafb;
+    border-radius: 14px;
+    overflow-x: auto;
+    padding: 1rem 1.25rem;
+  }
+
+  @media screen and (max-width: 768px) {
+    .ledet-table {
+      font-size: 0.76rem;
+    }
+  }
+</style>
+
+<section class="hero pact-hero ledet-hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <div class="pact-hero-panel">
+            <h1 class="title is-1 publication-title">LeDet: Low-Latency Event-Wise Detection of Small Objects</h1>
+
+            <div class="is-size-5 publication-authors pact-author-list">
+              <span class="author-block">Feiyu Ji<sup>1</sup></span>
+              <span class="author-block">Tianxiang Huang<sup>1</sup></span>
+              <span class="author-block">Xiaojun Wei<sup>1</sup></span>
+              <span class="author-block">Lei Han<sup>2</sup></span>
+              <span class="author-block">Mengqi Ji<sup>3</sup></span>
+              <span class="author-block">Xiaokang Yang<sup>1</sup></span>
+              <span class="author-block"><a href="https://xiaoyunyuan.net/">Xiaoyun Yuan</a><sup>1,*</sup></span>
+            </div>
+
+            <div class="is-size-5 publication-authors">
+              <span class="author-block"><sup>1</sup>Shanghai Jiao Tong University</span><br>
+              <span class="author-block"><sup>2</sup>Tsinghua University</span><br>
+              <span class="author-block"><sup>3</sup>Beihang University</span><br>
+              <span class="author-block"><sup>*</sup>Corresponding author</span><br>
+              <span class="author-block"><a href="mailto:yuanxiaoyun@sjtu.edu.cn">yuanxiaoyun@sjtu.edu.cn</a></span>
+            </div>
+
+            <div class="is-size-4 publication-title">
+              <span class="pact-venue">arXiv 2026</span>
+            </div>
+
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <span class="link-block">
+                  <a href="https://arxiv.org/abs/2612.12418" class="external-link button is-normal is-rounded is-dark" target="_blank" rel="noopener noreferrer">
+                    <span class="icon"><i class="ai ai-arxiv"></i></span>
+                    <span>arXiv</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="https://arxiv.org/pdf/2612.12418" class="external-link button is-normal is-rounded is-dark" target="_blank" rel="noopener noreferrer">
+                    <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                    <span>PDF</span>
+                  </a>
+                </span>
+              </div>
+            </div>
+
+            <figure class="pact-teaser">
+              <img src="./projects/LeDet_fig/teaser.webp" alt="Accuracy-latency comparison on EV-UAV">
+              <figcaption><strong>Accuracy–latency trade-off on EV-UAV.</strong> LeDet achieves 88.98% IoU with 22 μs mean event-response latency and only 0.16M parameters.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pact-section" id="overview">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Overview</h2>
+        <div class="content has-text-justified">
+          <p>
+            LeDet is a lightweight event-wise detector that processes the raw event stream asynchronously. Each incoming event updates a sparse time-aware memory and immediately receives a prediction, without frames, point clouds, or time windows. On EV-UAV, LeDet achieves 88.98% IoU with 0.16M parameters and 22 μs mean response latency.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pact-section" id="method">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Method</h2>
+        <div class="content has-text-justified">
+          <p>
+            Local temporal encoding represents each event with polarity and same-pixel/neighbor temporal intervals. Four time-aware gated memory layers on progressively larger patches accumulate weak target evidence over time, activating only the patches touched by each event.
+          </p>
+        </div>
+
+        <figure class="pact-figure">
+          <img src="./projects/LeDet_fig/framework.webp" alt="Overview of the LeDet framework">
+          <figcaption><strong>Overview of LeDet.</strong> Event-wise asynchronous framework with local temporal encoding (LTE) and time-aware gated memory (TAGM).</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pact-section" id="results">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Results</h2>
+        <div class="content has-text-justified">
+          <p>
+            LeDet outperforms PACT by 13.08 IoU and 15.36 ACC while using 0.16M parameters, and achieves the lowest false alarm rate (0.09×10⁻⁴).
+          </p>
+        </div>
+
+        <div class="ledet-table-caption">Quantitative comparison on EV-UAV.</div>
+        <div class="ledet-table-wrapper">
+          <table class="ledet-table" aria-label="Quantitative comparison on EV-UAV">
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Venue</th>
+                <th>Event Rep.</th>
+                <th>Async.</th>
+                <th>IoU ↑</th>
+                <th>ACC ↑</th>
+                <th><em>P</em><sub>d</sub> ↑</th>
+                <th><em>F</em><sub>a</sub> (10⁻⁴) ↓</th>
+                <th>Params (M) ↓</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>SSD</td><td>ECCV 2016</td><td>Event Count</td><td>No</td><td>25.31</td><td>28.56</td><td>26.31</td><td>486.63</td><td>25.2</td></tr>
+              <tr><td>Faster R-CNN</td><td>TPAMI 2017</td><td>Event Count</td><td>No</td><td>26.93</td><td>29.68</td><td>27.39</td><td>689.68</td><td>41.2</td></tr>
+              <tr><td>Deformable DETR</td><td>ICLR 2021</td><td>Event Count</td><td>No</td><td>30.35</td><td>33.63</td><td>31.64</td><td>631.37</td><td>39.8</td></tr>
+              <tr><td>YOLOv10-S</td><td>NeurIPS 2024</td><td>Event Count</td><td>No</td><td>32.55</td><td>33.39</td><td>32.18</td><td>589.67</td><td>7.3</td></tr>
+              <tr><td>EMS-YOLO</td><td>ICCV 2023</td><td>SNN</td><td>No</td><td>36.77</td><td>42.92</td><td>50.68</td><td>112.36</td><td>3.3</td></tr>
+              <tr><td>Spike-YOLO</td><td>ECCV 2024</td><td>SNN</td><td>No</td><td>43.94</td><td>48.26</td><td>59.62</td><td>55.38</td><td>69.0</td></tr>
+              <tr><td>GET</td><td>ICCV 2023</td><td>Group Token</td><td>No</td><td>40.31</td><td>48.91</td><td>60.73</td><td>46.35</td><td>18.4</td></tr>
+              <tr><td>RED</td><td>NeurIPS 2020</td><td>Voxel Grid</td><td>No</td><td>35.99</td><td>45.54</td><td>53.76</td><td>102.27</td><td>24.1</td></tr>
+              <tr><td>RVT</td><td>CVPR 2023</td><td>Voxel Grid</td><td>No</td><td>43.21</td><td>51.38</td><td>60.35</td><td>55.68</td><td>9.9</td></tr>
+              <tr><td>SAST</td><td>CVPR 2024</td><td>Voxel Grid</td><td>No</td><td>34.31</td><td>40.22</td><td>51.21</td><td>150.32</td><td>18.5</td></tr>
+              <tr><td>KPConv</td><td>ICCV 2019</td><td>Points</td><td>No</td><td>48.19</td><td>57.28</td><td>68.59</td><td>16.32</td><td>50.1</td></tr>
+              <tr><td>RandLA-Net</td><td>CVPR 2020</td><td>Points</td><td>No</td><td>50.32</td><td>59.29</td><td>70.56</td><td>6.95</td><td>1.2</td></tr>
+              <tr><td>COSeg</td><td>CVPR 2024</td><td>Points</td><td>No</td><td>51.89</td><td>60.93</td><td>71.32</td><td>9.21</td><td>23.4</td></tr>
+              <tr><td>EV-SpSegNet</td><td>ICCV 2025</td><td>Points</td><td>No</td><td>55.18</td><td>65.02</td><td>77.53</td><td>1.63</td><td>4.0</td></tr>
+              <tr><td>SpTopoNet</td><td>CVPR 2026</td><td>Points</td><td>No</td><td>66.62</td><td>74.43</td><td>83.36</td><td>1.29</td><td>4.4</td></tr>
+              <tr><td>PACT</td><td>ECCV 2026</td><td>Points</td><td>No</td><td class="second">75.90</td><td class="second">80.05</td><td class="second">91.84</td><td class="second">0.76</td><td>2.9</td></tr>
+              <tr class="self-row">
+                <td>LeDet (Ours)</td><td>—</td><td>Event Stream</td><td>Yes</td>
+                <td class="best">88.98</td><td class="best">95.41</td><td class="best">95.73</td><td class="best">0.09</td><td class="best">0.16</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="pact-figure">
+          <img src="./projects/LeDet_fig/qualitative.webp" alt="Qualitative detection results on EV-UAV">
+          <figcaption><strong>Qualitative detection results on representative EV-UAV sequences.</strong> Upper row: accumulated event stream for visualization; lower row: detection result. Colors correspond to different sequences.</figcaption>
+        </figure>
+
+        <h3 class="title is-4">Window Durations</h3>
+        <div class="content has-text-justified">
+          <p>
+            With 0.5-second windows, LeDet achieves 81.00% IoU, already exceeding PACT's 78.16% with 8-second windows, and stays higher at every duration.
+          </p>
+        </div>
+
+        <figure class="pact-figure">
+          <img src="./projects/LeDet_fig/window_duration.webp" alt="IoU across window durations on EV-UAV">
+          <figcaption><strong>IoU across window durations on EV-UAV.</strong> LeDet outperforms PACT and EV-SpSegNet at every evaluated duration from 0.25 s to 8 s.</figcaption>
+        </figure>
+
+        <figure class="pact-figure">
+          <img src="./projects/LeDet_fig/window_qualitative.webp" alt="Qualitative window-based detection results on EV-UAV">
+          <figcaption><strong>Qualitative results across window durations.</strong> PACT, EV-SpSegNet, and LeDet on representative window lengths.</figcaption>
+        </figure>
+
+        <h3 class="title is-4">Streaming Accuracy–Latency</h3>
+        <div class="content has-text-justified">
+          <p>
+            LeDet achieves 88.98% IoU at 22 μs mean event-response latency, over 1,000× lower than PACT (77.56% IoU at 601.84 ms) and EV-SpSegNet (57.27% IoU at 561.41 ms).
+          </p>
+        </div>
+
+        <figure class="pact-figure">
+          <img src="./projects/LeDet_fig/latency.webp" alt="Inference protocols and sliding-window results on EV-UAV">
+          <figcaption><strong>Inference protocols and sliding-window results on EV-UAV.</strong> (a) Sliding-window inference for baselines. (b) Event-wise inference for LeDet with latency <em>L</em><sub>i</sub>. (c) IoU (%) and mean event-response latency (ms) across window settings; hatched cells with red values cannot sustain the scheduled update rate.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pact-section" id="ablation">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Ablation</h2>
+
+        <div class="ledet-table-caption">Ablation study on EV-UAV.</div>
+        <div class="ledet-table-wrapper">
+          <table class="ledet-table ledet-table--ablation" aria-label="Ablation study on EV-UAV">
+            <thead>
+              <tr>
+                <th>Variant</th>
+                <th>IoU ↑</th>
+                <th>ACC ↑</th>
+                <th><em>P</em><sub>d</sub> ↑</th>
+                <th><em>F</em><sub>a</sub> (10⁻⁴) ↓</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>w/o neighbor interval</td><td>88.38</td><td>94.74</td><td>95.58</td><td>0.087</td></tr>
+              <tr><td>w/o same-pixel interval</td><td>87.90</td><td>94.69</td><td>95.50</td><td>0.094</td></tr>
+              <tr><td>w/o LTE</td><td>87.89</td><td>94.24</td><td>94.78</td><td>0.089</td></tr>
+              <tr><td>w/o temporal decay</td><td>88.11</td><td>95.14</td><td>95.75</td><td>0.094</td></tr>
+              <tr><td>w/o adaptive writing</td><td>88.56</td><td>94.42</td><td>94.97</td><td class="best">0.081</td></tr>
+              <tr><td>w/o TAGM</td><td>87.59</td><td>93.98</td><td>94.80</td><td>0.085</td></tr>
+              <tr><td>Patches [1, 3, 3, 3]</td><td>82.44</td><td>92.18</td><td>93.92</td><td>0.166</td></tr>
+              <tr><td>Patches [1, 1, 1, 1]</td><td>48.55</td><td>72.21</td><td>89.94</td><td>0.872</td></tr>
+              <tr class="self-row"><td>Full model</td><td class="best">88.98</td><td class="best">95.41</td><td>95.73</td><td>0.093</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pact-section" id="BibTeX">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths content">
+        <h2 class="title">BibTeX</h2>
+        <pre class="ledet-bibtex"><code>@misc{ji2026ledet,
+  title={LeDet: Low-Latency Event-Wise Detection of Small Objects},
+  author={Ji, Feiyu and Huang, Tianxiang and Wei, Xiaojun and Han, Lei and Ji, Mengqi and Yang, Xiaokang and Yuan, Xiaoyun},
+  year={2026},
+  eprint={2612.12418},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2612.12418}
+}</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
