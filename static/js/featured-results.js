@@ -38,7 +38,7 @@
     },
     {
       title: 'Mobile Thermal Imaging',
-      venue: 'CVPR 2026 / TPAMI 2027',
+      venue: 'CVPR 2026 / TPAMI (Accepted)',
       caption: '3M-TI and BeyondFusion advance calibration-free RGB-thermal mobile perception.',
       mediaType: 'image',
       media: './projects/3MTI_fig/fig_abs.jpg',
