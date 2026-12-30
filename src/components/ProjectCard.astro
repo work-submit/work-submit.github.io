@@ -1,0 +1,57 @@
+---
+import type { Project } from '../data/projects';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const cardHref = project.cardHref || project.links[0]?.href || '#';
+const isExternal = (href: string) => /^https?:/.test(href);
+---
+
+<article class="project-card">
+  <a
+    class:list={['project-image', (project as any).imageClass]}
+    href={cardHref}
+    target={isExternal(cardHref) ? '_blank' : undefined}
+    rel={isExternal(cardHref) ? 'noopener noreferrer' : undefined}
+    aria-label={`Open ${project.title}`}
+  >
+    <img src={project.image} alt={`${project.title} preview`} loading="lazy" />
+  </a>
+  <div class="project-content">
+    <div class="project-meta">
+      <span>{project.directionLabel}</span>
+      {project.statusStrong ? (
+        <span><strong class="venue-strong">{project.statusStrong}</strong> {project.statusRest}</span>
+      ) : (
+        <span>{project.status}</span>
+      )}
+    </div>
+    <h3>
+      <a
+        href={cardHref}
+        target={isExternal(cardHref) ? '_blank' : undefined}
+        rel={isExternal(cardHref) ? 'noopener noreferrer' : undefined}>{project.title}</a>
+    </h3>
+    <p class="project-title" set:html={project.authorsHtml} />
+    <p class="project-summary">{project.summary}</p>
+    <div class="tag-list">
+      {project.tags.map((tag) => <span>{tag}</span>)}
+    </div>
+    <div class="project-actions">
+      {project.links.map((link) => (
+        <a
+          class="project-link"
+          href={link.href}
+          target={isExternal(link.href) ? '_blank' : undefined}
+          rel={isExternal(link.href) ? 'noopener noreferrer' : undefined}
+        >
+          <i class={link.icon} aria-hidden="true" />
+          <span>{link.label}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</article>

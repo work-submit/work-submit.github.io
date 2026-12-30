@@ -1,0 +1,76 @@
+.ledet-table-wrapper {
+    margin: 1.25rem 0 1.8rem;
+    max-width: 100%;
+    overflow-x: auto;
+    width: 100%;
+  }
+
+  .ledet-table-caption {
+    color: #34475c;
+    font-weight: 700;
+    margin: 1.25rem 0 0.75rem;
+    text-align: center;
+  }
+
+  .ledet-table {
+    border-collapse: collapse;
+    font-size: 0.84rem;
+    min-width: 760px;
+    width: 100%;
+  }
+
+  .ledet-table th,
+  .ledet-table td {
+    border: 1px solid #dce8ef;
+    padding: 0.36rem 0.42rem;
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  .ledet-table th:first-child,
+  .ledet-table td:first-child {
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  .ledet-table thead th {
+    background: #f3f8fb;
+    color: #24364b;
+    font-weight: 750;
+  }
+
+  .ledet-table tbody tr:nth-child(even) {
+    background: #fafcfd;
+  }
+
+  .ledet-table .best {
+    color: #102a43;
+    font-weight: 800;
+  }
+
+  .ledet-table .second {
+    text-decoration: underline;
+    font-weight: 700;
+  }
+
+  .ledet-table .self-row td {
+    background: #eef8f9;
+    font-weight: 750;
+  }
+
+  .ledet-table--ablation {
+    min-width: 600px;
+  }
+
+  .ledet-bibtex {
+    background: #f7fafb;
+    border-radius: 14px;
+    overflow-x: auto;
+    padding: 1rem 1.25rem;
+  }
+
+  @media screen and (max-width: 768px) {
+    .ledet-table {
+      font-size: 0.76rem;
+    }
+  }

@@ -1,4 +1,15 @@
+# build output & deps
+dist/
+.astro/
+node_modules/
 /_site
-projects/SkinSight_fig/Manuscript_camera_ready.pdf
-projects/SkinSight_fig/Supplementary_Information_camera_ready_small.pdf
-/projects/SkinSight_fig/skinsight_note
+
+# heavy / unpublished assets kept out of git (paths moved under public/)
+/public/projects/SkinSight_fig/Manuscript_camera_ready.pdf
+/public/projects/SkinSight_fig/Supplementary_Information_camera_ready_small.pdf
+/public/projects/SkinSight_fig/skinsight_note
+
+# os / editor
+.DS_Store
+Thumbs.db
+*.log

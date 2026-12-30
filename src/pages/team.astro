@@ -1,0 +1,11 @@
+---
+import LabLayout from '../layouts/LabLayout.astro';
+import body from '../fragments/team-body.html?raw';
+import '../styles/lab-content.css';
+---
+
+<LabLayout title="Members | OpticAI Lab" description="Faculty, students, and alumni of OpticAI Lab, Shanghai Jiao Tong University." active="team">
+  <div class="project-detail">
+    <Fragment set:html={body} />
+  </div>
+</LabLayout>

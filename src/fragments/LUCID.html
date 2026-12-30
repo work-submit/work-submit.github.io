@@ -1,0 +1,378 @@
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <div class="lucid-hero-panel">
+            <img class="lucid-logo-top" src="/projects/LUCID_fig/LUCID_logo.png" alt="LUCID logo">
+            <h1 class="title is-1 publication-title">
+              <span class="lucid-wordmark">LUCID</span>: Learning Unified Control for Image Deflaring and Exposure Mastery in Nighttime Photography
+            </h1>
+
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">Tingyu Yang<sup>1</sup></span>&nbsp;&nbsp;
+              <span class="author-block"><a href="https://cyuan328.github.io/">Yuan Cheng</a><sup>1</sup></span>&nbsp;&nbsp;
+              <span class="author-block"><a href="https://xiaoyunyuan.net/">Xiaoyun Yuan</a><sup>1,✉</sup></span>
+            </div>
+
+            <div class="is-size-5 publication-authors">
+              <span class="author-block"><sup>1</sup>Shanghai Jiao Tong University, Shanghai, China</span>
+              <br>
+              <span class="email-link">
+                <a href="mailto:yuanxiaoyun@sjtu.edu.cn">yuanxiaoyun@sjtu.edu.cn</a>
+              </span>
+            </div>
+
+            <div class="is-size-4 publication-title">
+              <span class="lucid-venue">SIGGRAPH 2026</span>
+            </div>
+
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <span class="link-block">
+                  <a href="https://dl.acm.org/doi/10.1145/3799902.3811133" class="external-link button is-normal is-rounded is-dark" target="_blank" rel="noopener noreferrer">
+                    <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                    <span>Paper</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="https://arxiv.org/abs/2606.06901" class="external-link button is-normal is-rounded is-dark" target="_blank" rel="noopener noreferrer">
+                    <span class="icon"><i class="ai ai-arxiv"></i></span>
+                    <span>arXiv</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="https://github.com/frakenation/LUCID" class="external-link button is-normal is-rounded is-dark" target="_blank" rel="noopener noreferrer">
+                    <span class="icon"><i class="fab fa-github"></i></span>
+                    <span>Code</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="https://huggingface.co/OpticAI/LUCID" class="external-link button is-normal is-rounded is-dark" target="_blank" rel="noopener noreferrer">
+                    <span class="icon"><i class="fas fa-database"></i></span>
+                    <span>Model</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="https://huggingface.co/papers/2606.06901" class="external-link button is-normal is-rounded is-dark" target="_blank" rel="noopener noreferrer">
+                    <span class="icon"><i class="fas fa-smile"></i></span>
+                    <span>HF Paper</span>
+                  </a>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <figure class="lucid-plain-figure">
+          <img src="/projects/LUCID_fig/teaser.png" alt="LUCID teaser figure">
+          <figcaption class="lucid-teaser-caption">
+            <strong>Unveiling the night with LUCID.</strong> We present a unified diffusion framework that jointly addresses severe underexposure and intense lens flares. By enabling continuous exposure modulation from a single view, LUCID facilitates the synthesis of pseudo-exposure sequences for HDR reconstruction (top). Bottom examples demonstrate robust generalization across complex in-the-wild illumination and cinematic footage (images courtesy of ShotDeck).
+          </figcaption>
+        </figure>
+        <div class="lucid-video-wrapper">
+          <iframe
+            id="lucid-project-video"
+            src="https://www.youtube.com/embed/AGPLSiZcK_I"
+            title="LUCID project video"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="lucid-video-switcher" aria-label="Video platform switcher">
+          <button class="button is-small lucid-video-source is-active" type="button" onclick="(function(button){var frame=document.getElementById('lucid-project-video');if(!frame)return;frame.src='https://www.youtube.com/embed/AGPLSiZcK_I';frame.title='LUCID project video on YouTube';button.parentElement.querySelectorAll('.lucid-video-source').forEach(function(item){item.classList.remove('is-active');});button.classList.add('is-active');})(this)">
+            YouTube
+          </button>
+          <button class="button is-small lucid-video-source" type="button" onclick="(function(button){var frame=document.getElementById('lucid-project-video');if(!frame)return;frame.src='https://player.bilibili.com/player.html?bvid=BV1DvEK6EEzu&page=1&autoplay=0';frame.title='LUCID project video on Bilibili';button.parentElement.querySelectorAll('.lucid-video-source').forEach(function(item){item.classList.remove('is-active');});button.classList.add('is-active');})(this)">
+            Bilibili
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="overview">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Photography is the art of painting with light, yet nighttime scenes are shaped by competing degradations: intense flares obscure scene structure, while photon-limited regions collapse into noise. Conventional approaches address these factors in isolation, overlooking the fact that these degradations are fundamentally entangled. To bridge this gap, we introduce LUCID, a unified framework that reframes nighttime restoration as a continuous and controllable process rather than a fixed correction. LUCID enables users to restore challenging nighttime images with flexible control over exposure, light sources, flare, and ghosting artifacts, while also supporting high dynamic range (HDR) reconstruction. Extensive experiments demonstrate that LUCID consistently outperforms state-of-the-art methods across diverse real-world nighttime scenarios.
+          </p>
+          <p>
+            The released checkpoints are available on <a href="https://huggingface.co/OpticAI/LUCID" target="_blank" rel="noopener noreferrer">Hugging Face</a>, including the main LUCID restoration model and the flare disentanglement network used for inference.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Temporarily hidden while patent review is pending.
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Method Overview</h2>
+        <div class="content has-text-justified">
+          <p>
+            The pipeline begins with the flare disentangle stage, where the degraded input is decomposed into a background estimate and a flare component. These components are selectively concatenated along the state dimension to form multi-state inputs for the mixing-state diffusion module. Inside the network, cross-state interactions guide the diffusion process to achieve fine-grained restoration. Rather than introducing four unrelated functions, the four training regimes are designed to establish controllability: LUCID alternates between positive modes, which use the original nighttime image as reference for enhancement, and negative modes, which use the flare component as reference for suppression, with optional <i>light source</i> prompts to enforce semantic controllability over high-intensity regions. This design allows CFG and prompt conditioning to control the restoration behavior within a single unified model.
+          </p>
+        </div>
+        <figure class="lucid-plain-figure">
+          <img src="/projects/LUCID_fig/pipeline.png" alt="LUCID pipeline">
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+-->
+
+<section class="section" id="controls">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Continuous Exposure Control</h2>
+        <div class="content has-text-justified">
+          <p>
+            LUCID provides continuous exposure control for nighttime restoration, allowing users to smoothly adjust output brightness while maintaining structural consistency and natural appearance across challenging scenes.
+          </p>
+        </div>
+
+        <div class="lucid-control-gallery">
+          <div class="lucid-control-panel" data-lucid-base="/projects/LUCID_fig/control_06773/">
+            <div class="lucid-control-pair">
+              <figure>
+                <img src="/projects/LUCID_fig/control_06773/input.jpg" alt="Control input 2015_06773">
+                <div class="lucid-mini-caption">Input</div>
+              </figure>
+              <figure class="lucid-interp-stage">
+                <img class="lucid-interp-current" src="/projects/LUCID_fig/control_06773/cfg_105.png" alt="CFG output current state">
+                <img class="lucid-interp-next" src="/projects/LUCID_fig/control_06773/cfg_125.png" alt="CFG output next state">
+              </figure>
+            </div>
+            <div class="lucid-slider-row">
+              <input class="lucid-range lucid-panel-slider" type="range" min="0" max="600" step="1" value="400" oninput="(function(slider){var states=[[0.25,'cfg_025.png'],[0.50,'cfg_050.png'],[0.75,'cfg_075.png'],[0.95,'cfg_095.png'],[1.05,'cfg_105.png'],[1.25,'cfg_125.png'],[1.50,'cfg_150.png']];var panel=slider.closest('.lucid-control-panel');var base=panel.dataset.lucidBase;var value=Number(slider.value)/100;var lower=Math.max(0,Math.min(states.length-1,Math.floor(value)));var upper=Math.max(0,Math.min(states.length-1,Math.ceil(value)));var frac=Math.max(0,Math.min(1,value-lower));var beta=upper===lower?states[lower][0]:states[lower][0]+(states[upper][0]-states[lower][0])*frac;var current=panel.querySelector('.lucid-interp-current');var next=panel.querySelector('.lucid-interp-next');current.src=base+states[lower][1];next.src=base+states[upper][1];next.style.opacity=upper===lower?'0':String(frac);panel.querySelector('.lucid-slider-value').textContent='β = '+beta.toFixed(2);})(this)">
+              <div class="lucid-slider-value">β = 1.05</div>
+            </div>
+          </div>
+
+          <div class="lucid-control-panel" data-lucid-base="/projects/LUCID_fig/control_03600/">
+            <div class="lucid-control-pair">
+              <figure>
+                <img src="/projects/LUCID_fig/control_03600/input.jpg" alt="Control input 2015_03600">
+                <div class="lucid-mini-caption">Input</div>
+              </figure>
+              <figure class="lucid-interp-stage">
+                <img class="lucid-interp-current" src="/projects/LUCID_fig/control_03600/cfg_105.png" alt="CFG output current state">
+                <img class="lucid-interp-next" src="/projects/LUCID_fig/control_03600/cfg_125.png" alt="CFG output next state">
+              </figure>
+            </div>
+            <div class="lucid-slider-row">
+              <input class="lucid-range lucid-panel-slider" type="range" min="0" max="600" step="1" value="400" oninput="(function(slider){var states=[[0.25,'cfg_025.png'],[0.50,'cfg_050.png'],[0.75,'cfg_075.png'],[0.95,'cfg_095.png'],[1.05,'cfg_105.png'],[1.25,'cfg_125.png'],[1.50,'cfg_150.png']];var panel=slider.closest('.lucid-control-panel');var base=panel.dataset.lucidBase;var value=Number(slider.value)/100;var lower=Math.max(0,Math.min(states.length-1,Math.floor(value)));var upper=Math.max(0,Math.min(states.length-1,Math.ceil(value)));var frac=Math.max(0,Math.min(1,value-lower));var beta=upper===lower?states[lower][0]:states[lower][0]+(states[upper][0]-states[lower][0])*frac;var current=panel.querySelector('.lucid-interp-current');var next=panel.querySelector('.lucid-interp-next');current.src=base+states[lower][1];next.src=base+states[upper][1];next.style.opacity=upper===lower?'0':String(frac);panel.querySelector('.lucid-slider-value').textContent='β = '+beta.toFixed(2);})(this)">
+              <div class="lucid-slider-value">β = 1.05</div>
+            </div>
+          </div>
+
+          <div class="lucid-control-panel" data-lucid-base="/projects/LUCID_fig/control_02697/">
+            <div class="lucid-control-pair">
+              <figure>
+                <img src="/projects/LUCID_fig/control_02697/input.jpg" alt="Control input 2015_02697">
+                <div class="lucid-mini-caption">Input</div>
+              </figure>
+              <figure class="lucid-interp-stage">
+                <img class="lucid-interp-current" src="/projects/LUCID_fig/control_02697/cfg_105.png" alt="CFG output current state">
+                <img class="lucid-interp-next" src="/projects/LUCID_fig/control_02697/cfg_125.png" alt="CFG output next state">
+              </figure>
+            </div>
+            <div class="lucid-slider-row">
+              <input class="lucid-range lucid-panel-slider" type="range" min="0" max="600" step="1" value="400" oninput="(function(slider){var states=[[0.25,'cfg_025.png'],[0.50,'cfg_050.png'],[0.75,'cfg_075.png'],[0.95,'cfg_095.png'],[1.05,'cfg_105.png'],[1.25,'cfg_125.png'],[1.50,'cfg_150.png']];var panel=slider.closest('.lucid-control-panel');var base=panel.dataset.lucidBase;var value=Number(slider.value)/100;var lower=Math.max(0,Math.min(states.length-1,Math.floor(value)));var upper=Math.max(0,Math.min(states.length-1,Math.ceil(value)));var frac=Math.max(0,Math.min(1,value-lower));var beta=upper===lower?states[lower][0]:states[lower][0]+(states[upper][0]-states[lower][0])*frac;var current=panel.querySelector('.lucid-interp-current');var next=panel.querySelector('.lucid-interp-next');current.src=base+states[lower][1];next.src=base+states[upper][1];next.style.opacity=upper===lower?'0':String(frac);panel.querySelector('.lucid-slider-value').textContent='β = '+beta.toFixed(2);})(this)">
+              <div class="lucid-slider-value">β = 1.05</div>
+            </div>
+          </div>
+
+          <div class="lucid-control-panel" data-lucid-base="/projects/LUCID_fig/control_02443/">
+            <div class="lucid-control-pair">
+              <figure>
+                <img src="/projects/LUCID_fig/control_02443/input.png" alt="Control input 2015_02443">
+                <div class="lucid-mini-caption">Input</div>
+              </figure>
+              <figure class="lucid-interp-stage">
+                <img class="lucid-interp-current" src="/projects/LUCID_fig/control_02443/cfg_105.png" alt="CFG output current state">
+                <img class="lucid-interp-next" src="/projects/LUCID_fig/control_02443/cfg_125.png" alt="CFG output next state">
+              </figure>
+            </div>
+            <div class="lucid-slider-row">
+              <input class="lucid-range lucid-panel-slider" type="range" min="0" max="600" step="1" value="400" oninput="(function(slider){var states=[[0.25,'cfg_025.png'],[0.50,'cfg_050.png'],[0.75,'cfg_075.png'],[0.95,'cfg_095.png'],[1.05,'cfg_105.png'],[1.25,'cfg_125.png'],[1.50,'cfg_150.png']];var panel=slider.closest('.lucid-control-panel');var base=panel.dataset.lucidBase;var value=Number(slider.value)/100;var lower=Math.max(0,Math.min(states.length-1,Math.floor(value)));var upper=Math.max(0,Math.min(states.length-1,Math.ceil(value)));var frac=Math.max(0,Math.min(1,value-lower));var beta=upper===lower?states[lower][0]:states[lower][0]+(states[upper][0]-states[lower][0])*frac;var current=panel.querySelector('.lucid-interp-current');var next=panel.querySelector('.lucid-interp-next');current.src=base+states[lower][1];next.src=base+states[upper][1];next.style.opacity=upper===lower?'0':String(frac);panel.querySelector('.lucid-slider-value').textContent='β = '+beta.toFixed(2);})(this)">
+              <div class="lucid-slider-value">β = 1.05</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="content has-text-justified project-title-margin">
+          <p>
+            LUCID also supports selective manipulation of scene illuminants, allowing users to preserve visible light sources or suppress them together with associated flare and ghosting artifacts.
+          </p>
+        </div>
+        <div class="lucid-result-grid-3">
+          <figure>
+            <img src="/projects/LUCID_fig/light_input.png" alt="Input with light source">
+            <div class="lucid-mini-caption">Input</div>
+          </figure>
+          <figure>
+            <img src="/projects/LUCID_fig/light_preserve.png" alt="Preserve light source">
+            <div class="lucid-mini-caption">Preserve Source</div>
+          </figure>
+          <figure>
+            <img src="/projects/LUCID_fig/light_remove.png" alt="Suppress source and flare">
+            <div class="lucid-mini-caption">Suppress Source</div>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="results">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Representative Results</h2>
+
+        <div class="lucid-task-block">
+          <div class="content has-text-justified">
+            <p><strong>Holistic Nighttime Restoration.</strong> These examples cover four diverse nighttime regimes from ExDark. LUCID restores structure and visibility more consistently across these challenging cases.</p>
+          </div>
+          <div class="lucid-result-stack lucid-result-grid-6">
+            <figure><img src="/projects/LUCID_fig/results_exdark_04400/input.png" alt="ExDark 04400 input"><div class="lucid-mini-caption">Input</div></figure>
+            <figure><img src="/projects/LUCID_fig/results_exdark_04400/zerodce.png" alt="ExDark 04400 ZeroDCE"><div class="lucid-mini-caption">ZeroDCE</div></figure>
+            <figure><img src="/projects/LUCID_fig/results_exdark_04400/retinexformer.png" alt="ExDark 04400 Retinexformer"><div class="lucid-mini-caption">Retinexformer</div></figure>
+            <figure><img src="/projects/LUCID_fig/results_exdark_04400/reti_diff.png" alt="ExDark 04400 Reti-Diff"><div class="lucid-mini-caption">Reti-Diff</div></figure>
+            <figure><img src="/projects/LUCID_fig/results_exdark_04400/darkir.png" alt="ExDark 04400 DarkIR"><div class="lucid-mini-caption">DarkIR</div></figure>
+            <figure><img src="/projects/LUCID_fig/results_exdark_04400/lucid.png" alt="ExDark 04400 LUCID"><div class="lucid-mini-caption">LUCID</div></figure>
+          </div>
+          <div class="lucid-result-stack lucid-result-grid-6">
+            <figure><img src="/projects/LUCID_fig/results_exdark_03035/input.png" alt="ExDark 03035 input"><div class="lucid-mini-caption">Input</div></figure>
+            <figure><img src="/projects/LUCID_fig/results_exdark_03035/zerodce.png" alt="ExDark 03035 ZeroDCE"><div class="lucid-mini-caption">ZeroDCE</div></figure>
+            <figure><img src="/projects/LUCID_fig/results_exdark_03035/retinexformer.png" alt="ExDark 03035 Retinexformer"><div class="lucid-mini-caption">Retinexformer</div></figure>
+            <figure><img src="/projects/LUCID_fig/results_exdark_03035/reti_diff.png" alt="ExDark 03035 Reti-Diff"><div class="lucid-mini-caption">Reti-Diff</div></figure>
+            <figure><img src="/projects/LUCID_fig/results_exdark_03035/darkir.png" alt="ExDark 03035 DarkIR"><div class="lucid-mini-caption">DarkIR</div></figure>
+            <figure><img src="/projects/LUCID_fig/results_exdark_03035/lucid.png" alt="ExDark 03035 LUCID"><div class="lucid-mini-caption">LUCID</div></figure>
+          </div>
+          <div class="lucid-result-stack lucid-result-grid-6">
+            <figure><img src="/projects/LUCID_fig/results_exdark_01383/input.png" alt="ExDark 01383 input"><div class="lucid-mini-caption">Input</div></figure>
+            <figure><img src="/projects/LUCID_fig/results_exdark_01383/zerodce.png" alt="ExDark 01383 ZeroDCE"><div class="lucid-mini-caption">ZeroDCE</div></figure>
+            <figure><img src="/projects/LUCID_fig/results_exdark_01383/retinexformer.png" alt="ExDark 01383 Retinexformer"><div class="lucid-mini-caption">Retinexformer</div></figure>
+            <figure><img src="/projects/LUCID_fig/results_exdark_01383/reti_diff.png" alt="ExDark 01383 Reti-Diff"><div class="lucid-mini-caption">Reti-Diff</div></figure>
+            <figure><img src="/projects/LUCID_fig/results_exdark_01383/darkir.png" alt="ExDark 01383 DarkIR"><div class="lucid-mini-caption">DarkIR</div></figure>
+            <figure><img src="/projects/LUCID_fig/results_exdark_01383/lucid.png" alt="ExDark 01383 LUCID"><div class="lucid-mini-caption">LUCID</div></figure>
+          </div>
+          <div class="lucid-result-stack lucid-result-grid-6">
+            <figure><img src="/projects/LUCID_fig/results_exdark_04059/input.png" alt="ExDark 04059 input"><div class="lucid-mini-caption">Input</div></figure>
+            <figure><img src="/projects/LUCID_fig/results_exdark_04059/zerodce.png" alt="ExDark 04059 ZeroDCE"><div class="lucid-mini-caption">ZeroDCE</div></figure>
+            <figure><img src="/projects/LUCID_fig/results_exdark_04059/retinexformer.png" alt="ExDark 04059 Retinexformer"><div class="lucid-mini-caption">Retinexformer</div></figure>
+            <figure><img src="/projects/LUCID_fig/results_exdark_04059/reti_diff.png" alt="ExDark 04059 Reti-Diff"><div class="lucid-mini-caption">Reti-Diff</div></figure>
+            <figure><img src="/projects/LUCID_fig/results_exdark_04059/darkir.png" alt="ExDark 04059 DarkIR"><div class="lucid-mini-caption">DarkIR</div></figure>
+            <figure><img src="/projects/LUCID_fig/results_exdark_04059/lucid.png" alt="ExDark 04059 LUCID"><div class="lucid-mini-caption">LUCID</div></figure>
+          </div>
+        </div>
+
+        <div class="lucid-task-block">
+          <div class="content has-text-justified">
+            <p><strong>Flare Mitigation.</strong> These examples focus on removing scattering artifacts while preserving plausible light-source appearance. LUCID achieves a cleaner balance between removal and preservation than prior flare-removal baselines.</p>
+          </div>
+          <div class="lucid-result-stack lucid-result-grid-6">
+            <figure><img src="/projects/LUCID_fig/results_flare_000023/input.png" alt="Flare 000023 input"><div class="lucid-mini-caption">Input</div></figure>
+            <figure><img src="/projects/LUCID_fig/results_flare_000023/gt.png" alt="Flare 000023 GT"><div class="lucid-mini-caption">GT</div></figure>
+            <figure><img src="/projects/LUCID_fig/results_flare_000023/flare7k.png" alt="Flare 000023 Flare7K"><div class="lucid-mini-caption">Flare7K</div></figure>
+            <figure><img src="/projects/LUCID_fig/results_flare_000023/mfdnet.png" alt="Flare 000023 MFDNet"><div class="lucid-mini-caption">MFDNet</div></figure>
+            <figure><img src="/projects/LUCID_fig/results_flare_000023/zhou.png" alt="Flare 000023 Zhou et al."><div class="lucid-mini-caption">Zhou et al.</div></figure>
+            <figure><img src="/projects/LUCID_fig/results_flare_000023/lucid.png" alt="Flare 000023 LUCID"><div class="lucid-mini-caption">LUCID</div></figure>
+          </div>
+          <div class="lucid-result-stack lucid-result-grid-6">
+            <figure><img src="/projects/LUCID_fig/results_flare_000067/input.png" alt="Flare 000067 input"><div class="lucid-mini-caption">Input</div></figure>
+            <figure><img src="/projects/LUCID_fig/results_flare_000067/gt.png" alt="Flare 000067 GT"><div class="lucid-mini-caption">GT</div></figure>
+            <figure><img src="/projects/LUCID_fig/results_flare_000067/flare7k.png" alt="Flare 000067 Flare7K"><div class="lucid-mini-caption">Flare7K</div></figure>
+            <figure><img src="/projects/LUCID_fig/results_flare_000067/mfdnet.png" alt="Flare 000067 MFDNet"><div class="lucid-mini-caption">MFDNet</div></figure>
+            <figure><img src="/projects/LUCID_fig/results_flare_000067/zhou.png" alt="Flare 000067 Zhou et al."><div class="lucid-mini-caption">Zhou et al.</div></figure>
+            <figure><img src="/projects/LUCID_fig/results_flare_000067/lucid.png" alt="Flare 000067 LUCID"><div class="lucid-mini-caption">LUCID</div></figure>
+          </div>
+          <div class="lucid-result-stack lucid-result-grid-6">
+            <figure><img src="/projects/LUCID_fig/results_flare_000009/input.png" alt="Flare 000009 input"><div class="lucid-mini-caption">Input</div></figure>
+            <figure><img src="/projects/LUCID_fig/results_flare_000009/gt.png" alt="Flare 000009 GT"><div class="lucid-mini-caption">GT</div></figure>
+            <figure><img src="/projects/LUCID_fig/results_flare_000009/flare7k.png" alt="Flare 000009 Flare7K"><div class="lucid-mini-caption">Flare7K</div></figure>
+            <figure><img src="/projects/LUCID_fig/results_flare_000009/mfdnet.png" alt="Flare 000009 MFDNet"><div class="lucid-mini-caption">MFDNet</div></figure>
+            <figure><img src="/projects/LUCID_fig/results_flare_000009/zhou.png" alt="Flare 000009 Zhou et al."><div class="lucid-mini-caption">Zhou et al.</div></figure>
+            <figure><img src="/projects/LUCID_fig/results_flare_000009/lucid.png" alt="Flare 000009 LUCID"><div class="lucid-mini-caption">LUCID</div></figure>
+          </div>
+        </div>
+
+        <div class="lucid-task-block">
+          <div class="content has-text-justified">
+            <p><strong>Single-Image HDR Reconstruction.</strong> LUCID extends naturally to HDR reconstruction through controllable exposure synthesis. These examples show stronger structural fidelity and more natural luminance than specialized HDR baselines.</p>
+          </div>
+          <div class="lucid-result-stack lucid-result-grid-5">
+            <figure><img src="/projects/LUCID_fig/results_hdr_006/input.png" alt="HDR 006 input"><div class="lucid-mini-caption">Input</div></figure>
+            <figure><img src="/projects/LUCID_fig/results_hdr_006/intrinsichdr.png" alt="HDR 006 IntrinsicHDR"><div class="lucid-mini-caption">IntrinsicHDR</div></figure>
+            <figure><img src="/projects/LUCID_fig/results_hdr_006/lediff.png" alt="HDR 006 LEDiff"><div class="lucid-mini-caption">LEDiff</div></figure>
+            <figure><img src="/projects/LUCID_fig/results_hdr_006/gaslight.png" alt="HDR 006 GasLight"><div class="lucid-mini-caption">GasLight</div></figure>
+            <figure><img src="/projects/LUCID_fig/results_hdr_006/lucid.png" alt="HDR 006 LUCID"><div class="lucid-mini-caption">LUCID</div></figure>
+          </div>
+          <div class="lucid-result-stack lucid-result-grid-5">
+            <figure><img src="/projects/LUCID_fig/results_hdr_079/input.png" alt="HDR 079 input"><div class="lucid-mini-caption">Input</div></figure>
+            <figure><img src="/projects/LUCID_fig/results_hdr_079/intrinsichdr.png" alt="HDR 079 IntrinsicHDR"><div class="lucid-mini-caption">IntrinsicHDR</div></figure>
+            <figure><img src="/projects/LUCID_fig/results_hdr_079/lediff.png" alt="HDR 079 LEDiff"><div class="lucid-mini-caption">LEDiff</div></figure>
+            <figure><img src="/projects/LUCID_fig/results_hdr_079/gaslight.png" alt="HDR 079 GasLight"><div class="lucid-mini-caption">GasLight</div></figure>
+            <figure><img src="/projects/LUCID_fig/results_hdr_079/lucid.png" alt="HDR 079 LUCID"><div class="lucid-mini-caption">LUCID</div></figure>
+          </div>
+          <div class="lucid-result-stack lucid-result-grid-5">
+            <figure><img src="/projects/LUCID_fig/results_hdr_135/input.png" alt="HDR 135 input"><div class="lucid-mini-caption">Input</div></figure>
+            <figure><img src="/projects/LUCID_fig/results_hdr_135/intrinsichdr.png" alt="HDR 135 IntrinsicHDR"><div class="lucid-mini-caption">IntrinsicHDR</div></figure>
+            <figure><img src="/projects/LUCID_fig/results_hdr_135/lediff.png" alt="HDR 135 LEDiff"><div class="lucid-mini-caption">LEDiff</div></figure>
+            <figure><img src="/projects/LUCID_fig/results_hdr_135/gaslight.png" alt="HDR 135 GasLight"><div class="lucid-mini-caption">GasLight</div></figure>
+            <figure><img src="/projects/LUCID_fig/results_hdr_135/lucid.png" alt="HDR 135 LUCID"><div class="lucid-mini-caption">LUCID</div></figure>
+          </div>
+        </div>
+
+        <div class="lucid-task-block">
+          <div class="content has-text-justified">
+            <p><strong>Downstream Creative Applications.</strong> LUCID can be used both before and after downstream editing or generation. It removes interfering flare while preserving controllable exposure and lighting behavior.</p>
+          </div>
+          <figure class="lucid-plain-figure">
+            <img src="/projects/LUCID_fig/creative.png" alt="Creative workflow results">
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <div class="lucid-bibtex">
+<pre><code>@inproceedings{yang2026lucid,
+  title     = {LUCID: Learning Unified Control for Image Deflaring and Exposure Mastery in Nighttime Photography},
+  author    = {Yang, Tingyu and Cheng, Yuan and Yuan, Xiaoyun},
+  booktitle = {Special Interest Group on Computer Graphics and Interactive Techniques Conference Conference Papers (SIGGRAPH Conference Papers '26)},
+  year      = {2026},
+  location  = {Los Angeles, CA, USA},
+  publisher = {Association for Computing Machinery},
+  address   = {New York, NY, USA},
+  doi       = {10.1145/3799902.3811133},
+  isbn      = {979-8-4007-2554-8}
+}</code></pre>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,141 @@
+<section class="hero skinsight-hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <div class="skinsight-hero-panel">
+            <img class="skinsight-logo-top" src="/projects/SkinSight_fig/skinsight_logo.png" alt="SkinSight logo">
+            <p class="skinsight-kicker">Skin-conformal array imaging</p>
+            <h1 class="title is-1 publication-title">A skin-conformal rigid-in-soft array-based imaging system</h1>
+
+            <div class="is-size-5 publication-authors skinsight-author-list">
+              <span class="author-block"><b>Xiaoyun Yuan</b><sup>1,†,‡</sup></span>
+              <span class="author-block">Jianing Zhang<sup>1,†</sup></span>
+              <span class="author-block">Youhai Liu<sup>1</sup></span>
+              <span class="author-block">Yichen Wang<sup>1</sup></span>
+              <span class="author-block">Lu Fang<sup>1,2,✉</sup></span>
+            </div>
+
+            <div class="is-size-6 publication-authors skinsight-affiliation-list">
+              <span class="author-block"><sup>1</sup>Tsinghua University</span>
+              <span class="author-block"><sup>2</sup>Institute for Brain and Cognitive Science, Tsinghua University</span>
+              <span class="author-block"><sup>‡</sup>Present address: Shanghai Jiao Tong University</span>
+            </div>
+
+            <div class="is-size-4 publication-title">
+              <span class="skinsight-venue">Nature Communications 2026</span>
+            </div>
+
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <span class="link-block">
+                  <a href="https://www.nature.com/articles/s41467-026-74257-9" class="external-link button is-normal is-rounded is-dark" target="_blank" rel="noopener noreferrer">
+                    <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                    <span>Paper</span>
+                  </a>
+                </span>
+              </div>
+            </div>
+
+            <figure class="skinsight-cover-figure">
+              <img src="/projects/SkinSight_fig/skinsight_cover_wide.png" alt="SkinSight worn on a human hand for conformal imaging">
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="overview">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Array-based imaging systems offer unparalleled capabilities for mapping complex environments, but their inherent structural rigidity prevents intimate integration with dynamic, non-rigid hosts such as human skin and soft robots. While flexible visual sensor arrays offer compliance, fabrication constraints severely limit their pixel density and overall resolution. Here, we present SkinSight, a skin-conformal imaging system that overcomes this trade-off through a hybrid “rigid-in-soft” architecture. By integrating miniaturized imagers with stretchable interconnects, SkinSight achieves stable, high-resolution imaging under complex mechanical deformations. Furthermore, to resolve processing challenges induced by continuous deformation, we leverage large-scale pre-trained vision transformers for end-to-end geometric inference. This deformation-adaptive framework no longer relies on rigid structural priors, enabling robust, calibration-free 3D visual perception. We demonstrate seamless integration with human skin, transforming a human palm into a sensory interface capable of perceiving objects beyond the direct line of sight. By augmenting the perceptual capabilities of humans and robots, SkinSight demonstrates broad potential for next-generation wearables and embodied artificial intelligence.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <figure class="skinsight-showcase">
+      <img src="/projects/SkinSight_fig/skinsight_press_fig1.png" alt="SkinSight rigid-in-soft imaging system overview">
+      <figcaption>
+        SkinSight transitions array-based imaging from a rigid platform to a skin-conformal format, enabling distributed visual sensing on complex deformable carriers including human skin and soft robotic bodies.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="skinsight-video">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title is-3">Project Video</h2>
+        <div class="content has-text-justified">
+          <p>
+            The video demonstrates SkinSight as a skin-conformal visual array for deformable surfaces, including palm-mounted augmented vision and dynamic scene reconstruction.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="skinsight-video-wrapper">
+      <video controls preload="metadata" playsinline>
+        <source src="/projects/SkinSight_fig/Movie/skinsight.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="device">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title is-3">Rigid-In-Soft Architecture and Reconstruction</h2>
+        <div class="content has-text-justified">
+          <p>
+            SkinSight physically decouples optical sensing from mechanical strain: each rigid node integrates a CMOS image sensor, micro-lens array, lens holder, and nano-lens into a compact imager module, while the surrounding soft matrix and serpentine interconnects accommodate bending, twisting, and stretching. Because deformation creates a continuously changing, non-rigid camera geometry, SkinSight pairs this hardware with an asynchronous computational framework that estimates view poses and 3D point maps from temporally chunked video streams, then refines the scene through Gaussian optimization. By leveraging pre-trained vision transformers for end-to-end geometric inference, the framework avoids rigid structural priors and supports robust reconstruction without pre-calibrated camera extrinsics.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="augmented-vision">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title is-3">Augmented Vision From the Palm</h2>
+        <div class="content has-text-justified">
+          <p>
+            When attached to a human palm, SkinSight transforms the hand into an active sensory interface. The palm-mounted array captures views from inside an occluded space, reconstructs objects beyond the user's direct line of sight, and aligns the reconstruction with augmented-reality glasses. Beyond human augmentation, the same skin-conformal visual capability points toward soft robotic systems that can perceive while remaining compliant.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <figure class="skinsight-showcase">
+      <img src="/projects/SkinSight_fig/skinsight_press_fig2.png" alt="SkinSight palm-mounted augmented vision demonstration">
+      <figcaption>
+        A palm-worn SkinSight array captures multi-view observations inside an opaque enclosure and registers the reconstructed scene to an AR display, providing a second viewpoint from the hand.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre class="skinsight-bibtex"><code>@article{yuan2026skinsight,
+  title={A skin-conformal rigid-in-soft array-based imaging system},
+  author={Yuan, Xiaoyun and Zhang, Jianing and Liu, Youhai and Wang, Yichen and Fang, Lu},
+  journal={Nature Communications},
+  year={2026}
+}</code></pre>
+  </div>
+</section>

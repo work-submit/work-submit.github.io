@@ -1,0 +1,354 @@
+/* ==========================================================================
+   OpticAI Lab — content pages (News & Openings / Members)
+   Unified styles shared by about.astro and team.astro. These two pages used to
+   each ship their own near-identical <style> block injected via innerHTML;
+   the shared module rules now live here once, with page-specific pieces below.
+   ========================================================================== */
+
+.custom-research-wrapper {
+  /* shared palette */
+  --accent-color: rgb(67, 137, 147);
+  --accent-glow: rgba(67, 137, 147, 0.4);
+  --badge-bg: rgba(67, 137, 147, 0.08);
+  --badge-border: rgba(67, 137, 147, 0.25);
+  --text-main: #2c3e50;
+  --text-muted: #546e7a;
+  --timeline-line: #cfd8dc;
+  --bg-light: #f8fafc;
+
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  line-height: 1.6 !important;
+  color: var(--text-main) !important;
+
+  display: block !important;
+  max-width: 1000px !important;
+  width: 92% !important;
+  margin: 0 auto !important;
+  padding: 20px 20px 40px 20px !important;
+  box-sizing: border-box !important;
+  clear: both !important;
+}
+
+/* ---------- headings & intro ---------- */
+.custom-research-wrapper .unified-heading-block {
+  display: block !important;
+  width: 100% !important;
+  font-size: 1.1rem !important;
+  font-weight: 700 !important;
+  color: var(--accent-color) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+  border-bottom: 2px solid var(--timeline-line) !important;
+  padding-bottom: 8px !important;
+  margin-top: 34px !important;
+  margin-bottom: 18px !important;
+  float: none !important;
+}
+
+.custom-research-wrapper .intro-text-block {
+  display: block !important;
+  width: 100% !important;
+  font-size: 1.05rem !important;
+  color: var(--text-muted) !important;
+  margin: 0 0 34px 0 !important;
+  float: none !important;
+  text-align: left !important;
+}
+
+.custom-research-wrapper .intro-text-block a {
+  color: var(--accent-color) !important;
+  text-decoration: none !important;
+  font-weight: 600 !important;
+}
+
+.custom-research-wrapper .intro-text-block a:hover {
+  text-decoration: underline !important;
+}
+
+/* ---------- news timeline (about) ---------- */
+.custom-research-wrapper .news-timeline-block {
+  display: block !important;
+  width: 100% !important;
+  position: relative !important;
+  padding-left: 20px !important;
+}
+
+.custom-research-wrapper .news-timeline-block::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 5px;
+  bottom: 0;
+  width: 2px;
+  background: var(--timeline-line);
+}
+
+.custom-research-wrapper .timeline-item-row {
+  display: block !important;
+  width: 100% !important;
+  position: relative !important;
+  padding-left: 20px !important;
+  margin-bottom: 14px !important;
+}
+
+.custom-research-wrapper .timeline-item-row::before {
+  content: '';
+  position: absolute;
+  left: -20px;
+  top: 6px;
+  width: 10px;
+  height: 10px;
+  background: white;
+  border: 2px solid var(--accent-color);
+  border-radius: 50%;
+  z-index: 1;
+  box-shadow: 0 0 6px var(--accent-glow);
+}
+
+.custom-research-wrapper .news-date-text {
+  font-weight: 700 !important;
+  font-size: 0.95rem !important;
+  color: var(--text-main) !important;
+  margin-right: 8px !important;
+}
+
+.custom-research-wrapper .news-content-text {
+  font-size: 0.95rem !important;
+  color: #333 !important;
+}
+
+.custom-research-wrapper .new-badge-icon {
+  display: inline-block !important;
+  background-color: var(--accent-color) !important;
+  color: white !important;
+  font-size: 0.7rem !important;
+  font-weight: 700 !important;
+  padding: 1px 6px !important;
+  border-radius: 12px !important;
+  margin-right: 8px !important;
+  vertical-align: middle !important;
+  position: relative !important;
+  top: -1px !important;
+}
+
+.custom-research-wrapper .paper-title-hl {
+  color: var(--accent-color) !important;
+  font-weight: 600 !important;
+}
+
+.custom-research-wrapper .venue-tag-hl {
+  font-weight: 700 !important;
+  color: #222 !important;
+}
+
+.custom-research-wrapper .btn-link-sm {
+  display: inline-block !important;
+  margin-left: 6px !important;
+  padding: 0px 6px !important;
+  border: 1px solid var(--accent-color) !important;
+  border-radius: 4px !important;
+  color: var(--accent-color) !important;
+  text-decoration: none !important;
+  font-weight: 500 !important;
+  font-size: 0.8rem !important;
+}
+
+.custom-research-wrapper .btn-link-sm:hover {
+  background-color: var(--accent-color) !important;
+  color: white !important;
+}
+
+.custom-research-wrapper .congrats-text-sm {
+  color: #78909c !important;
+  font-style: italic !important;
+  margin-left: 5px !important;
+}
+
+/* ---------- member cards (team) ---------- */
+.custom-research-wrapper .team-grid-block {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)) !important;
+  gap: 30px 20px !important;
+  margin-bottom: 20px !important;
+}
+
+.custom-research-wrapper .member-card {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+  text-decoration: none !important;
+}
+
+.custom-research-wrapper .member-avatar {
+  width: 140px !important;
+  height: 140px !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  margin-bottom: 12px !important;
+  border: 3px solid transparent !important;
+  background-color: var(--bg-light) !important;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05) !important;
+}
+
+.custom-research-wrapper .member-card:hover .member-avatar {
+  border-color: var(--accent-color) !important;
+  box-shadow: 0 8px 20px var(--accent-glow) !important;
+  transform: translateY(-5px) !important;
+}
+
+.custom-research-wrapper .member-avatar img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+.custom-research-wrapper .member-name {
+  font-size: 1.1rem !important;
+  font-weight: 700 !important;
+  color: var(--text-main) !important;
+  margin-bottom: 2px !important;
+  transition: color 0.2s !important;
+}
+
+.custom-research-wrapper .member-card:hover .member-name {
+  color: var(--accent-color) !important;
+}
+
+.custom-research-wrapper .member-pubs {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  margin-bottom: 4px !important;
+  min-height: 22px !important;
+}
+
+.custom-research-wrapper .pub-badge {
+  font-size: 0.7rem !important;
+  font-weight: 700 !important;
+  color: var(--accent-color) !important;
+  background-color: var(--badge-bg) !important;
+  border: 1px solid var(--badge-border) !important;
+  padding: 1px 6px !important;
+  border-radius: 10px !important;
+  letter-spacing: 0.02em !important;
+}
+
+.custom-research-wrapper .pub-badge.top-tier {
+  color: #d84315 !important;
+  background-color: rgba(216, 67, 21, 0.08) !important;
+  border-color: rgba(216, 67, 21, 0.25) !important;
+}
+
+.custom-research-wrapper .member-title {
+  font-size: 0.85rem !important;
+  color: var(--text-muted) !important;
+  line-height: 1.4 !important;
+  max-width: 90% !important;
+  min-height: 1.4em !important;
+}
+
+/* ---------- alumni cards (team) ---------- */
+.custom-research-wrapper .alumni-grid-block {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)) !important;
+  gap: 15px !important;
+  margin-bottom: 20px !important;
+}
+
+.custom-research-wrapper .alumni-item {
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 15px 18px !important;
+  background-color: var(--bg-light) !important;
+  border: 1px solid var(--timeline-line) !important;
+  border-radius: 8px !important;
+  transition: all 0.2s ease !important;
+  text-decoration: none !important;
+}
+
+.custom-research-wrapper .alumni-item:hover {
+  border-color: var(--accent-color) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05) !important;
+  transform: translateY(-3px) !important;
+}
+
+.custom-research-wrapper .alumni-item .member-pubs {
+  justify-content: flex-start !important;
+  margin-bottom: 8px !important;
+}
+
+.custom-research-wrapper .alumni-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  margin-bottom: 4px !important;
+}
+
+.custom-research-wrapper .alumni-name {
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+  color: var(--text-main) !important;
+}
+
+.custom-research-wrapper .alumni-year {
+  font-size: 0.75rem !important;
+  font-weight: 700 !important;
+  color: var(--accent-color) !important;
+  background-color: rgba(67, 137, 147, 0.1) !important;
+  padding: 2px 8px !important;
+  border-radius: 12px !important;
+  white-space: nowrap !important;
+}
+
+.custom-research-wrapper .alumni-role {
+  font-size: 0.85rem !important;
+  font-weight: 600 !important;
+  color: var(--text-main) !important;
+  margin-bottom: 8px !important;
+}
+
+.custom-research-wrapper .alumni-dest {
+  font-size: 0.85rem !important;
+  color: var(--text-muted) !important;
+  line-height: 1.4 !important;
+  border-top: 1px dashed var(--timeline-line) !important;
+  padding-top: 8px !important;
+  display: flex !important;
+}
+
+.custom-research-wrapper .alumni-dest::before {
+  content: '→' !important;
+  margin-right: 6px !important;
+  color: var(--accent-color) !important;
+  font-weight: 700 !important;
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 560px) {
+  .custom-research-wrapper {
+    width: 100% !important;
+    padding: 12px 16px 32px 16px !important;
+  }
+
+  .custom-research-wrapper .team-grid-block {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 22px 12px !important;
+  }
+
+  .custom-research-wrapper .member-avatar {
+    width: 112px !important;
+    height: 112px !important;
+  }
+
+  .custom-research-wrapper .alumni-grid-block {
+    grid-template-columns: 1fr !important;
+  }
+
+  .custom-research-wrapper .timeline-item-row {
+    padding-left: 14px !important;
+  }
+}

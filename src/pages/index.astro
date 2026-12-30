@@ -1,0 +1,78 @@
+---
+import LabLayout from '../layouts/LabLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import FeaturedCarousel from '../components/FeaturedCarousel.astro';
+import { directions, projects, legacyProjectRoutes, COURSE_REDIRECT } from '../data/projects';
+
+const byDirection = (id: string) => projects.filter((p) => p.direction === id);
+const heroButtons = [
+  { href: '#ai-vision', icon: 'fas fa-layer-group', label: 'Explore Projects', primary: true, external: false },
+  { href: 'https://pi.xiaoyunyuan.net/', icon: 'fas fa-user-graduate', label: 'Homepage - Xiaoyun Yuan', primary: false, external: true },
+  { href: 'https://xiaoyunyuan.net/index.html?project=about', icon: 'far fa-newspaper', label: 'News & Openings', primary: false, external: true },
+];
+---
+
+<LabLayout title="OpticAI Lab | Xiaoyun Yuan | SJTU" active="home">
+  {/* Legacy links in the wild still use /index.html?project=<id>; forward them to the new routes. */}
+  <script is:inline define:vars={{ routes: legacyProjectRoutes, course: COURSE_REDIRECT }}>
+    (function () {
+      var key = new URLSearchParams(window.location.search).get('project');
+      if (!key) return;
+      var lower = key.toLowerCase();
+      var dest = routes[lower];
+      if (!dest && lower === 'cs0502') dest = course;
+      if (dest) window.location.replace(dest);
+    })();
+  </script>
+
+  <section class="lab-hero">
+    <div class="hero-copy">
+      <p class="eyebrow">MoE Key Lab of Artificial Intelligence, AI Institute, Shanghai Jiao Tong University</p>
+      <h1>OpticAI Lab</h1>
+      <p class="hero-lede">
+        <b>Reprogramming light. Computing the invisible.</b> Decoding multidimensional dynamics through AI-native imaging
+        architectures that transcend the limits of traditional optics. This hub hosts our latest algorithms, datasets, and
+        reproducible codebases.
+      </p>
+      <div class="hero-actions">
+        {
+          heroButtons.map((b) => (
+            <a
+              class={b.primary ? 'button-primary' : 'button-secondary'}
+              href={b.href}
+              target={b.external ? '_blank' : undefined}
+              rel={b.external ? 'noopener noreferrer' : undefined}
+            >
+              <i class={b.icon} aria-hidden="true" />
+              <span>{b.label}</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+    <div class="hero-visual" aria-label="AI and optics visual">
+      <img src="/static/images/ai_plus_optics.jpg" alt="AI optics helix illustration" />
+    </div>
+  </section>
+
+  <FeaturedCarousel />
+
+  {
+    directions.map((direction) => (
+      <section class="research-section" id={direction.id}>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">{direction.kicker}</p>
+            <h2>{direction.title}</h2>
+          </div>
+          <p>{direction.description}</p>
+        </div>
+        <div class="project-grid">
+          {byDirection(direction.id).map((project) => (
+            <ProjectCard project={project} />
+          ))}
+        </div>
+      </section>
+    ))
+  }
+</LabLayout>

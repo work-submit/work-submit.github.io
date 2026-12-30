@@ -1,0 +1,15 @@
+{
+  "name": "opticai-lab-homepage",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "redirects": "node scripts/make-redirects.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.5.5"
+  }
+}

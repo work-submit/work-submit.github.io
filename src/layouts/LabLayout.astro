@@ -1,0 +1,99 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+  active?: 'home' | 'gallery' | 'about' | 'team' | 'project' | '';
+}
+
+const { title, description = 'OpticAI Lab · Xiaoyun Yuan · Shanghai Jiao Tong University', active = '' } = Astro.props;
+const research = [
+  ['ai-vision', 'Generative AI'],
+  ['intelligent-imaging', 'Intelligent Imaging'],
+  ['ai-optics', 'Optics + AI'],
+  ['datasets', 'Datasets'],
+  ['resources', 'Resources & Teaching'],
+];
+import '../styles/lab.css';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="icon" type="image/png" href="/static/images/OpticAI_s.png" sizes="32x32" />
+    <link rel="stylesheet" href="/static/css/bulma.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" />
+    <script defer src="/static/js/fontawesome.all.min.js"></script>
+  </head>
+  <body>
+    <nav class="site-nav" role="navigation" aria-label="main navigation">
+      <div class="nav-inner">
+        <a class="brand" href="/" aria-label="OpticAI Lab home">
+          <img src="/static/images/OpticAI.png" alt="OpticAI Lab" />
+          <span>OpticAI Lab</span>
+        </a>
+
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <div class="nav-links" id="nav-links">
+          <a class="nav-link" href="https://pi.xiaoyunyuan.net/">PI</a>
+          <details class="nav-menu">
+            <summary class="nav-link">Research <span class="nav-menu__chevron" aria-hidden="true"></span></summary>
+            <div class="nav-menu__panel">
+              {research.map(([id, label]) => <a href={`/#${id}`}>{label}</a>)}
+            </div>
+          </details>
+          <a class:list={['nav-link', { 'is-active': active === 'team' }]} href="/team/">Members</a>
+          <a class:list={['nav-link', { 'is-active': active === 'gallery' }]} href="/gallery/" aria-current={active === 'gallery' ? 'page' : undefined}>Gallery</a>
+          <a class:list={['nav-link', { 'is-active': active === 'about' }]} href="/about/">News &amp; Openings</a>
+        </div>
+      </div>
+    </nav>
+
+    <main id="content-container">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div>
+          <strong>OpticAI Lab</strong>
+          <p>The lab page of Dr. Xiaoyun Yuan at Shanghai Jiao Tong University</p>
+        </div>
+        <div class="footer-links">
+          <a href="https://pi.xiaoyunyuan.net/" target="_blank" rel="noopener noreferrer">Homepage</a>
+          <a href="mailto:yuanxiaoyun@sjtu.edu.cn">Email</a>
+        </div>
+      </div>
+      <p class="template-credit">Built on GitHub Pages.</p>
+    </footer>
+
+    <script>
+      // Mobile navigation toggle (shared by every page).
+      const navToggle = document.querySelector('.nav-toggle');
+      const navMenu = document.getElementById('nav-links');
+      if (navToggle && navMenu) {
+        navToggle.addEventListener('click', () => {
+          const open = navMenu.classList.toggle('is-open');
+          navToggle.classList.toggle('is-active', open);
+          navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        navMenu.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => {
+            const parentMenu = link.closest('.nav-menu');
+            if (parentMenu) parentMenu.removeAttribute('open');
+            navMenu.classList.remove('is-open');
+            navToggle.classList.remove('is-active');
+            navToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+    </script>
+  </body>
+</html>

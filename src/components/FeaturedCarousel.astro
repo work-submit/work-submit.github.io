@@ -1,0 +1,79 @@
+---
+import { featuredResults } from '../data/featured';
+---
+
+<section class="featured-results" aria-label="Research highlights">
+  <div class="featured-heading">
+    <h2>Research Highlights</h2>
+  </div>
+  <div class="featured-carousel">
+    <button class="featured-control featured-prev" type="button" aria-label="Previous featured result">
+      <i class="fas fa-chevron-left" aria-hidden="true"></i>
+    </button>
+    <div class="featured-viewport">
+      <div class="featured-track">
+        {
+          featuredResults.map((item, index) => (
+            <article class="featured-slide" aria-label={item.title}>
+              {item.mediaType === 'video' ? (
+                <div class="featured-card featured-card-video">
+                  <div class="featured-media">
+                    {item.poster && (
+                      <img class="featured-video-poster" src={item.poster} alt={`${item.title} video preview`} loading="lazy" />
+                    )}
+                    <video data-featured-media-index={index} controls muted playsinline preload="metadata">
+                      <source src={item.media} type="video/mp4" />
+                    </video>
+                    <button
+                      class="featured-play-button"
+                      type="button"
+                      data-featured-play-index={index}
+                      aria-label={`Play ${item.title}`}
+                    >
+                      <i class="fas fa-play" aria-hidden="true" />
+                    </button>
+                  </div>
+                  <a class="featured-caption" href={item.href} data-featured-link={index}>
+                    <span class="featured-caption-main">
+                      <span class="featured-venue">{item.venue}</span>
+                      <strong>{item.title}</strong>
+                    </span>
+                    <p>{item.caption}</p>
+                  </a>
+                </div>
+              ) : (
+                <a class="featured-card" href={item.href} data-featured-link={index}>
+                  <div class="featured-media">
+                    <img src={item.media} alt={`${item.title} featured result`} loading="lazy" />
+                  </div>
+                  <div class="featured-caption">
+                    <span class="featured-caption-main">
+                      <span class="featured-venue">{item.venue}</span>
+                      <strong>{item.title}</strong>
+                    </span>
+                    <p>{item.caption}</p>
+                  </div>
+                </a>
+              )}
+            </article>
+          ))
+        }
+      </div>
+    </div>
+    <button class="featured-control featured-next" type="button" aria-label="Next featured result">
+      <i class="fas fa-chevron-right" aria-hidden="true"></i>
+    </button>
+  </div>
+  <div class="featured-dots" aria-label="Featured result navigation">
+    {
+      featuredResults.map((item, index) => (
+        <button type="button" data-featured-dot={index} aria-label={`Show ${item.title}`} />
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  import { initFeaturedCarousel } from '../scripts/featured';
+  initFeaturedCarousel();
+</script>

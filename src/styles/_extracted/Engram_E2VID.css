@@ -1,0 +1,230 @@
+.engram-video-wrapper {
+    background: #111827;
+    border-radius: 8px;
+    margin-top: 1rem;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .project-detail {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  .project-detail .container.is-max-desktop {
+    box-sizing: border-box;
+    max-width: min(1040px, calc(100vw - 32px)) !important;
+    width: min(1040px, calc(100vw - 32px)) !important;
+  }
+
+  .project-detail .columns {
+    max-width: 100%;
+    min-width: 0 !important;
+  }
+
+  .project-detail .column {
+    max-width: 100%;
+    min-width: 0 !important;
+  }
+
+  .project-detail .content,
+  .project-detail .publication-title,
+  .project-detail .publication-authors {
+    min-width: 0 !important;
+  }
+
+  .project-detail .column.is-four-fifths {
+    flex: none;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .engram-hero .publication-title {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .engram-title-line {
+    display: inline;
+  }
+
+  .engram-hero .author-block {
+    overflow-wrap: anywhere;
+  }
+
+  .engram-teaser img,
+  .engram-figure img {
+    max-width: 100%;
+  }
+
+  .engram-video-wrapper video {
+    aspect-ratio: 16 / 9;
+    background: #111827;
+    display: block;
+    height: auto;
+    width: 100%;
+  }
+
+  .engram-table-wrapper {
+    margin: 1.25rem 0 1.8rem;
+    max-width: 100%;
+    overflow-x: auto;
+    width: 100%;
+  }
+
+  .engram-table-caption {
+    color: #34475c;
+    font-weight: 700;
+    margin: 1.25rem 0 0.75rem;
+    text-align: center;
+  }
+
+  .engram-table {
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    min-width: 900px;
+    width: 100%;
+  }
+
+  .engram-table th,
+  .engram-table td {
+    border: 1px solid #dce8ef;
+    padding: 0.42rem 0.5rem;
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  .engram-table th:first-child,
+  .engram-table td:first-child {
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  .engram-table thead th {
+    background: #f3f8fb;
+    color: #24364b;
+    font-weight: 750;
+  }
+
+  .engram-table tbody tr:nth-child(even) {
+    background: #fafcfd;
+  }
+
+  .engram-table .best {
+    color: #102a43;
+    font-weight: 800;
+  }
+
+  .engram-table .privileged {
+    background: #edf2f5;
+  }
+
+  .engram-table .group {
+    color: #4f5d6a;
+    font-size: 0.82rem;
+    line-height: 1.25;
+  }
+
+  .engram-table--compact {
+    min-width: 520px;
+  }
+
+  .engram-bibtex {
+    background: #f7fafb;
+    border-radius: 14px;
+    overflow-x: auto;
+    padding: 1rem 1.25rem;
+  }
+
+  @media screen and (max-width: 768px) {
+    .engram-hero .publication-title {
+      font-size: 1.42rem !important;
+      line-height: 1.15;
+    }
+
+    .engram-title-line {
+      display: block;
+    }
+
+    .engram-hero .author-block {
+      display: block;
+      margin: 0.06rem 0;
+      white-space: normal;
+    }
+
+    .engram-hero .publication-authors {
+      font-size: 1rem !important;
+      line-height: 1.42;
+      max-width: calc(100vw - 32px);
+      overflow-wrap: anywhere;
+    }
+
+    .project-detail .engram-hero,
+    .project-detail .engram-teaser,
+    .project-detail .section {
+      max-width: 100vw;
+      overflow-x: hidden;
+    }
+
+    .engram-hero,
+    .engram-hero .hero-body,
+    .engram-hero .container,
+    .engram-hero .columns,
+    .engram-hero .column {
+      box-sizing: border-box;
+      margin-right: 0 !important;
+      margin-left: 0 !important;
+      max-width: 100vw !important;
+      width: 100vw !important;
+    }
+
+    .engram-hero .publication-title,
+    .engram-hero .publication-authors {
+      box-sizing: border-box;
+      margin-right: auto !important;
+      margin-left: auto !important;
+      max-width: calc(100vw - 32px) !important;
+      width: calc(100vw - 32px) !important;
+    }
+
+    .engram-hero .container.is-max-desktop,
+    .engram-teaser .container.is-max-desktop {
+      width: calc(100vw - 28px) !important;
+      max-width: calc(100vw - 28px) !important;
+    }
+
+    .project-detail .columns {
+      display: block;
+    }
+
+    .project-detail .column {
+      flex: none !important;
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+
+    .engram-teaser .column {
+      padding-right: 0;
+      padding-left: 0;
+    }
+
+    .engram-teaser img,
+    .engram-figure img,
+    .engram-video-wrapper {
+      width: calc(100vw - 36px) !important;
+      max-width: calc(100vw - 36px) !important;
+      margin-right: auto;
+      margin-left: auto;
+    }
+
+    .engram-table-wrapper {
+      width: calc(100vw - 36px) !important;
+      max-width: calc(100vw - 36px) !important;
+      margin-right: auto;
+      margin-left: auto;
+    }
+
+    .engram-table {
+      font-size: 0.8rem;
+    }
+  }

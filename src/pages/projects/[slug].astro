@@ -1,0 +1,32 @@
+---
+import LabLayout from '../../layouts/LabLayout.astro';
+import { projectPages, projects } from '../../data/projects';
+
+// Raw HTML fragments (authored as self-contained sections) keyed by file name.
+const fragments = import.meta.glob('../../fragments/*.html', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+
+export function getStaticPaths() {
+  return Object.entries(projectPages).map(([slug, meta]) => ({
+    params: { slug },
+    props: { meta },
+  }));
+}
+
+interface Props {
+  meta: { fragment: string; legacy: string; title: string };
+}
+
+const { meta } = Astro.props;
+const project = projects.find((p) => p.slug === Astro.params.slug);
+const entry = Object.entries(fragments).find(([path]) => path.endsWith('/' + meta.fragment));
+if (!entry) throw new Error(`Missing fragment for ${meta.fragment}`);
+const html = entry[1];
+const pageTitle = `${meta.title} | OpticAI Lab`;
+const description = project?.summary ?? 'OpticAI Lab project page.';
+---
+
+<LabLayout title={pageTitle} description={description} active="project">
+  <div class="project-detail" data-project={Astro.params.slug}>
+    <Fragment set:html={html} />
+  </div>
+</LabLayout>
