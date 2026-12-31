@@ -21,9 +21,10 @@ npm run preview    # preview the production build
 npm run redirects  # regenerate legacy URL redirect pages under public/
 ```
 
-`npm run build` also regenerates the legacy redirect pages (`node scripts/make-redirects.mjs`
-runs automatically via `prebuild`). All pages are pre-rendered to static HTML; there is
-no server-side runtime.
+Legacy redirect pages are generated once by `npm run redirects` and committed under
+`public/`, so the build step on its own produces a complete `dist/`. Re-run
+`npm run redirects` only after adding or renaming a project page. All pages are
+pre-rendered to static HTML; there is no server-side runtime.
 
 ## Structure
 
@@ -32,8 +33,6 @@ astro.config.mjs          Astro config (static output, site = https://xiaoyunyua
 scripts/make-redirects.mjs  Writes meta-refresh redirect pages for old URLs
 public/                   Copied verbatim into dist/
   CNAME                   Custom domain (xiaoyunyuan.net)
-  static/css/bulma.min.css  Vendored Bulma CSS
-  static/js/fontawesome.all.min.js  Icon font loader
   static/images/          Logo, PI headshot
   projects/<Name>_fig/, *_video/  Figures and videos referenced by project pages
   paper/                  Downloadable paper PDFs
@@ -86,6 +85,8 @@ All previous links keep working:
 
 ## Deployment
 
-The site is fully static: publish the contents of `dist/` (which includes `CNAME`).
-Use GitHub Actions or another static host. Do not upload `src/`, `node_modules/` or
-`scripts/` to the web root.
+Pushing to `main` triggers `.github/workflows/deploy.yml`, which runs `npm ci` +
+`npm run build` on Node 24 and publishes `dist/` (including `CNAME`) through GitHub
+Pages. In the repository settings, **Pages → Build and deployment → Source** must be
+set to **GitHub Actions** once. The site is fully static; do not upload `src/`,
+`node_modules/` or `scripts/` to the web root.
