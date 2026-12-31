@@ -274,6 +274,7 @@ export const projects: Project[] = [
     tags: ['Infrared Imaging', 'Image Fusion', 'Diffusion', 'Cross-Modal Alignment'],
     links: [
       pageLink('beyondfusion'),
+      paper('https://ieeexplore.ieee.org/document/11857021/', 'IEEE'),
       code('https://github.com/work-submit/3MTI/tree/extension'),
       { label: 'Data and Model', href: 'https://pan.sjtu.edu.cn/web/share/365c881396aeeafd63269b1ca4ca1f6f', icon: 'fas fa-database' },
       arxiv('2607.24110'),
