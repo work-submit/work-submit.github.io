@@ -4763,3 +4763,92 @@ img {
     line-height: 1.3 !important;
   }
 }
+
+/* ---------- Unified caption system across every project page ---------- */
+.project-detail figcaption,
+.project-detail > section.hero:first-of-type figcaption,
+.project-detail .hero.teaser figcaption,
+.project-detail .shareverse-demo-card figure > figcaption,
+.project-detail figcaption.lucid-teaser-caption {
+  display: block;
+  margin: 10px 0 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  max-width: none !important;
+  color: #5c6b7a !important;
+  font-family: inherit !important;
+  font-size: 0.82rem !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  line-height: 1.6 !important;
+  letter-spacing: 0 !important;
+  text-align: left !important;
+}
+
+.project-detail figcaption strong {
+  color: #33485b !important;
+  font-size: inherit !important;
+  font-style: normal !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+}
+
+.project-detail .lucid-mini-caption {
+  margin-top: 6px !important;
+  color: #5c6b7a !important;
+  font-family: inherit !important;
+  font-size: 0.82rem !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  line-height: 1.35 !important;
+  letter-spacing: 0 !important;
+  text-align: center !important;
+}
+
+.project-detail .table-caption,
+.project-detail p.table-caption,
+.project-detail .clemens-table-caption,
+.project-detail .engram-table-caption,
+.project-detail .ledet-table-caption {
+  display: block;
+  margin: 16px 0 8px !important;
+  color: #5c6b7a !important;
+  font-family: inherit !important;
+  font-size: 0.82rem !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  line-height: 1.6 !important;
+  letter-spacing: 0 !important;
+  text-align: left !important;
+}
+
+@media (max-width: 760px) {
+  .project-detail figcaption,
+  .project-detail > section.hero:first-of-type figcaption,
+  .project-detail .hero.teaser figcaption,
+  .project-detail .shareverse-demo-card figure > figcaption,
+  .project-detail figcaption.lucid-teaser-caption {
+    margin-top: 8px !important;
+    font-size: 0.78rem !important;
+    line-height: 1.55 !important;
+  }
+
+  .project-detail .lucid-mini-caption {
+    margin-top: 5px !important;
+    font-size: 0.7rem !important;
+    line-height: 1.3 !important;
+  }
+
+  .project-detail .table-caption,
+  .project-detail .clemens-table-caption,
+  .project-detail .engram-table-caption,
+  .project-detail .ledet-table-caption {
+    margin: 13px 0 7px !important;
+    font-size: 0.78rem !important;
+    line-height: 1.55 !important;
+  }
+}
+
