@@ -27,6 +27,13 @@ const description = project?.summary ?? 'OpticAI Lab project page.';
 
 <LabLayout title={pageTitle} description={description} active="project">
   <div class="project-detail" data-project={Astro.params.slug}>
+    <nav class="project-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">OpticAI Lab</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="/#ai-vision">Research</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span class="current" aria-current="page">{meta.title}</span>
+    </nav>
     <Fragment set:html={html} />
   </div>
 </LabLayout>

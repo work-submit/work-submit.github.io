@@ -3896,3 +3896,870 @@ img {
     padding-left: 14px !important;
   }
 }
+
+/* ==========================================================================
+   6. Project pages v2 — compact academic/editorial reading layout
+   Overrides the legacy Nerfies-style hero panels, oversized type and spacing.
+   ========================================================================== */
+
+.project-breadcrumb {
+  width: min(1040px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 20px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #8a96a3;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.project-breadcrumb a {
+  color: #55677a;
+  text-decoration: none;
+}
+
+.project-breadcrumb a:hover {
+  color: var(--cyan);
+}
+
+.project-breadcrumb .current {
+  overflow: hidden;
+  max-width: 52ch;
+  color: #26364a;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.project-detail {
+  color: #334254;
+}
+
+.project-detail .container.is-max-desktop {
+  width: min(1040px, calc(100% - 48px)) !important;
+  max-width: 1040px !important;
+  margin-right: auto !important;
+  margin-left: auto !important;
+  padding-right: 0 !important;
+  padding-left: 0 !important;
+}
+
+/* ---------- Hero header ---------- */
+.project-detail > section.hero:first-of-type {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+.project-detail > section.hero:first-of-type .hero-body {
+  padding: 26px 0 10px !important;
+}
+
+.project-detail > section.hero:first-of-type .columns {
+  margin: 0 !important;
+}
+
+.project-detail > section.hero:first-of-type .column {
+  padding: 0 !important;
+}
+
+/* strip every legacy tinted hero card */
+.project-detail > section.hero:first-of-type div[class*="hero-panel"] {
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.project-detail > section.hero:first-of-type img[class*="logo"] {
+  display: block;
+  width: auto !important;
+  max-width: 190px !important;
+  max-height: 62px !important;
+  height: auto !important;
+  margin: 0 auto 16px !important;
+  object-fit: contain;
+}
+
+.project-detail > section.hero:first-of-type .shareverse-kicker,
+.project-detail > section.hero:first-of-type .skinsight-kicker {
+  margin: 0 0 12px !important;
+  color: var(--cyan) !important;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 0.68rem !important;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.project-detail > section.hero:first-of-type h1.publication-title {
+  max-width: 900px;
+  margin: 0 auto 16px !important;
+  color: var(--ink) !important;
+  font-family: inherit !important;
+  font-size: clamp(1.72rem, 2.55vw, 2.28rem) !important;
+  font-weight: 750 !important;
+  line-height: 1.23 !important;
+  letter-spacing: -0.018em !important;
+  text-wrap: balance;
+}
+
+.project-detail > section.hero:first-of-type h1 .project-title-accent,
+.project-detail > section.hero:first-of-type h1 span[style*="color"] {
+  color: #17818c !important;
+  font-weight: 750 !important;
+}
+
+.project-detail > section.hero:first-of-type h1 .engram-title-line {
+  display: inline !important;
+}
+
+.project-detail > section.hero:first-of-type .publication-authors {
+  max-width: 880px;
+  margin: 0 auto !important;
+  color: #445366 !important;
+  font-family: inherit !important;
+  font-size: 0.88rem !important;
+  font-weight: 450;
+  line-height: 1.75 !important;
+}
+
+.project-detail > section.hero:first-of-type .publication-authors .author-block {
+  display: inline-block;
+  margin: 0 1px;
+}
+
+.project-detail > section.hero:first-of-type .publication-authors sup {
+  margin-left: 1px;
+  color: #7b8897;
+  font-size: 0.68em;
+  font-weight: 600;
+  line-height: 0;
+}
+
+.project-detail > section.hero:first-of-type .publication-authors ~ .publication-authors {
+  margin-top: 6px !important;
+  color: #6c7a89 !important;
+  font-size: 0.78rem !important;
+  line-height: 1.62 !important;
+}
+
+.project-detail > section.hero:first-of-type .publication-authors a {
+  color: #1c6f88 !important;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(28, 111, 136, 0.22);
+}
+
+.project-detail > section.hero:first-of-type .publication-authors a:hover {
+  border-bottom-color: var(--cyan);
+}
+
+.project-detail > section.hero:first-of-type .email-link {
+  display: inline-block;
+  margin-top: 2px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.94em;
+  letter-spacing: 0.01em;
+}
+
+.project-detail > section.hero:first-of-type div.publication-title,
+.project-detail > section.hero:first-of-type .is-size-5:not(.publication-authors) {
+  margin: 14px auto 0 !important;
+  color: #176d77 !important;
+  font-family: inherit;
+  font-size: 0.74rem !important;
+  font-weight: 750 !important;
+  line-height: 1.45 !important;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.project-detail > section.hero:first-of-type div.publication-title span,
+.project-detail > section.hero:first-of-type .is-size-5:not(.publication-authors) strong {
+  display: inline-block;
+  padding: 4px 11px;
+  border: 1px solid rgba(28, 139, 149, 0.2);
+  border-radius: 999px;
+  background: rgba(28, 139, 149, 0.075);
+  color: #176d77 !important;
+  font: inherit !important;
+  letter-spacing: inherit;
+}
+
+.project-detail > section.hero:first-of-type div.publication-title .project-title-accent--orange {
+  border-color: rgba(198, 95, 70, 0.22);
+  background: rgba(198, 95, 70, 0.075);
+  color: #b3533c !important;
+}
+
+.project-detail > section.hero:first-of-type .publication-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 18px auto 4px !important;
+  padding: 0;
+}
+
+.project-detail > section.hero:first-of-type .publication-links .link-block {
+  display: inline-flex;
+  margin: 0 !important;
+}
+
+.project-detail > section.hero:first-of-type .publication-links .button {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 5px;
+  width: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 7px 13px !important;
+  border: 1px solid #d4dfe8 !important;
+  border-radius: 999px !important;
+  background: #fff !important;
+  box-shadow: 0 1px 2px rgba(23, 32, 51, 0.04) !important;
+  color: #34475b !important;
+  font-family: inherit !important;
+  font-size: 0.79rem !important;
+  font-weight: 650 !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0.01em;
+  text-decoration: none !important;
+  transition: border-color 150ms ease, background 150ms ease, color 150ms ease, transform 150ms ease;
+}
+
+.project-detail > section.hero:first-of-type .publication-links .button:hover {
+  border-color: #8fc3c8 !important;
+  background: #f2f9fa !important;
+  color: #166c76 !important;
+  transform: translateY(-1px);
+}
+
+.project-detail > section.hero:first-of-type .publication-links .button .icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1em;
+  height: 1em;
+  margin: 0 !important;
+}
+
+.project-detail > section.hero:first-of-type .publication-links .button .icon i {
+  font-size: 0.95em;
+}
+
+.project-detail > section.hero:first-of-type figure {
+  max-width: 900px;
+  margin: 24px auto 0 !important;
+}
+
+.project-detail > section.hero:first-of-type figure img {
+  display: block;
+  width: 100%;
+  max-height: 540px;
+  height: auto;
+  margin: 0 auto;
+  border: 1px solid #e0e8ef;
+  border-radius: 10px;
+  background: #fff;
+  object-fit: contain;
+  box-shadow: 0 10px 28px rgba(23, 32, 51, 0.055);
+}
+
+.project-detail > section.hero:first-of-type figcaption {
+  margin-top: 9px !important;
+  color: #6f7c8a !important;
+  font-size: 0.78rem !important;
+  line-height: 1.55;
+  text-align: left;
+}
+
+/* teaser sections that were authored as a second "hero teaser" section */
+.project-detail .hero.teaser {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+.project-detail .hero.teaser .hero-body {
+  padding: 8px 0 24px !important;
+}
+
+.project-detail .hero.teaser .column {
+  padding: 0 !important;
+}
+
+.project-detail .hero.teaser figure {
+  max-width: 900px;
+  margin: 0 auto !important;
+}
+
+.project-detail .hero.teaser figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border: 1px solid #e0e8ef;
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(23, 32, 51, 0.055);
+}
+
+.project-detail .hero.teaser figcaption {
+  margin-top: 9px;
+  color: #6f7c8a;
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+/* ---------- Reading layout ---------- */
+.project-detail .section {
+  margin: 0;
+  padding: 26px 0 !important;
+}
+
+.project-detail .section + .section {
+  border-top: 1px solid #e7edf2;
+}
+
+.project-detail .columns > .column.is-four-fifths {
+  flex: 0 0 auto !important;
+  width: min(100%, 860px) !important;
+  max-width: 860px !important;
+  margin-right: auto !important;
+  margin-left: auto !important;
+  padding-right: 0 !important;
+  padding-left: 0 !important;
+}
+
+.project-detail .column.dante-copy-column {
+  width: min(100%, 860px) !important;
+  max-width: 860px !important;
+  margin-right: auto !important;
+  margin-left: auto !important;
+  padding-right: 0 !important;
+  padding-left: 0 !important;
+}
+
+.project-detail h2.title {
+  margin: 0 0 14px !important;
+  padding: 0 0 10px !important;
+  border-bottom: 1px solid #dfe7ee;
+  color: var(--ink) !important;
+  font-family: inherit !important;
+  font-size: 1.3rem !important;
+  font-weight: 750 !important;
+  line-height: 1.34 !important;
+  letter-spacing: -0.01em !important;
+}
+
+.project-detail h3.title {
+  margin: 20px 0 10px !important;
+  color: #24364a !important;
+  font-family: inherit !important;
+  font-size: 1.02rem !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+}
+
+.project-detail .content {
+  margin-top: 0;
+  color: #354456;
+  font-family: inherit;
+  font-size: 0.96rem !important;
+  line-height: 1.72;
+}
+
+.project-detail .content p {
+  max-width: 770px;
+  margin-bottom: 0.95em;
+  color: inherit;
+  font-size: inherit !important;
+  line-height: inherit;
+  text-align: left !important;
+}
+
+.project-detail .content.has-text-justified {
+  text-align: left;
+}
+
+.project-detail .content strong {
+  color: #1e2d3f;
+  font-weight: 700;
+}
+
+.project-detail .content a {
+  color: #176f86;
+  text-decoration: underline;
+  text-decoration-color: rgba(23, 111, 134, 0.32);
+  text-underline-offset: 2px;
+}
+
+.project-detail .content a:hover {
+  text-decoration-color: var(--cyan);
+}
+
+.project-detail .content ul,
+.project-detail .content ol {
+  margin: 0.45em 0 1em 1.3em;
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.project-detail .content li + li {
+  margin-top: 0.25em;
+}
+
+.project-detail .section figure {
+  margin: 18px auto 20px !important;
+}
+
+.project-detail .section figure img {
+  display: block;
+  height: auto;
+  max-width: 100%;
+  margin-right: auto;
+  margin-left: auto;
+  border-radius: 8px;
+}
+
+.project-detail figcaption {
+  margin-top: 8px !important;
+  color: #6b7887 !important;
+  font-size: 0.78rem !important;
+  line-height: 1.55;
+  text-align: left;
+}
+
+.project-detail video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 8px;
+  background: #0f1724;
+}
+
+.project-detail .table-container {
+  overflow-x: auto;
+  margin: 14px 0 18px;
+  border: 1px solid #e0e8ef;
+  border-radius: 8px;
+}
+
+.project-detail table.table {
+  width: 100%;
+  margin: 0 !important;
+  border-collapse: collapse;
+  color: #334254;
+  font-size: 0.8rem !important;
+  line-height: 1.45;
+}
+
+.project-detail table.table th,
+.project-detail table.table td {
+  padding: 7px 10px !important;
+  border: 0 !important;
+  border-bottom: 1px solid #e7edf2 !important;
+  vertical-align: middle;
+  text-align: center;
+}
+
+.project-detail table.table thead th {
+  background: #f3f8fa !important;
+  color: #203246 !important;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.project-detail table.table tbody tr:last-child td {
+  border-bottom: 0 !important;
+}
+
+.project-detail table.table tbody tr:nth-child(even) {
+  background: #fafcfd;
+}
+
+.project-detail pre {
+  overflow-x: auto;
+  margin: 10px 0 4px;
+  padding: 14px 16px !important;
+  border-radius: 8px !important;
+  background: #121a27 !important;
+  color: #e6eef5 !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.76rem !important;
+  line-height: 1.62 !important;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* footer already styled by LabLayout, keep it compact on project pages */
+.project-detail + .footer {
+  margin-top: 16px;
+}
+
+@media (max-width: 760px) {
+  .project-breadcrumb {
+    width: calc(100% - 32px);
+    padding-top: 14px;
+    font-size: 0.72rem;
+  }
+
+  .project-breadcrumb .current {
+    max-width: 22ch;
+  }
+
+  .project-detail .container.is-max-desktop {
+    width: calc(100% - 32px) !important;
+  }
+
+  .project-detail > section.hero:first-of-type .hero-body {
+    padding: 18px 0 6px !important;
+  }
+
+  .project-detail > section.hero:first-of-type h1.publication-title {
+    font-size: clamp(1.5rem, 6.4vw, 1.9rem) !important;
+    line-height: 1.26 !important;
+  }
+
+  .project-detail > section.hero:first-of-type .publication-authors {
+    font-size: 0.82rem !important;
+    line-height: 1.65 !important;
+  }
+
+  .project-detail > section.hero:first-of-type .publication-authors ~ .publication-authors {
+    font-size: 0.73rem !important;
+  }
+
+  .project-detail > section.hero:first-of-type figure img,
+  .project-detail .hero.teaser figure img {
+    max-height: none;
+    border-radius: 8px;
+  }
+
+  .project-detail .section {
+    padding: 22px 0 !important;
+  }
+
+  .project-detail h2.title {
+    font-size: 1.18rem !important;
+    margin-bottom: 12px !important;
+  }
+
+  .project-detail .content {
+    font-size: 0.92rem !important;
+    line-height: 1.68;
+  }
+
+  .project-detail .content p {
+    max-width: none;
+  }
+
+  .project-detail .columns > .column.is-four-fifths,
+  .project-detail .column.dante-copy-column {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+.project-detail { animation: none !important; }
+
+
+/* ---------- Project pages v2.1: mobile & consistency refinements ---------- */
+.project-detail > section.hero:first-of-type h1.publication-title {
+  font-size: clamp(1.64rem, 2.35vw, 2.12rem) !important;
+}
+
+.project-detail > section.hero:first-of-type .publication-links {
+  flex-direction: row !important;
+  align-items: center !important;
+}
+
+.project-detail > section.hero:first-of-type .publication-links .link-block {
+  flex: 0 0 auto !important;
+  width: auto !important;
+}
+
+.project-detail > section.hero:first-of-type figure img {
+  aspect-ratio: auto !important;
+  height: auto !important;
+}
+
+/* long acceptance notices read as quiet captions, not pills */
+.project-detail > section.hero:first-of-type .is-size-5:not(.publication-authors) {
+  max-width: 700px;
+  margin: 2px auto 13px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #52707c !important;
+  font-size: 0.7rem !important;
+  font-weight: 650 !important;
+  letter-spacing: 0.06em !important;
+  line-height: 1.55 !important;
+}
+
+.project-detail > section.hero:first-of-type .is-size-5:not(.publication-authors) strong {
+  display: inline !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: inherit !important;
+  font: inherit !important;
+  letter-spacing: inherit !important;
+}
+
+/* hero teaser sections written as bare <img> under a "hero teaser" section */
+.project-detail .hero.teaser {
+  padding: 20px 0 26px !important;
+  border-bottom: 1px solid #e7edf2;
+}
+
+.project-detail .hero.teaser .column {
+  width: min(100%, 880px) !important;
+  max-width: 880px !important;
+  margin-right: auto !important;
+  margin-left: auto !important;
+}
+
+.project-detail .hero.teaser img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border: 1px solid #e0e8ef;
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(23, 32, 51, 0.055);
+}
+
+/* consistent, left-aligned section headings everywhere */
+.project-detail .section h2.title,
+.project-detail .section h3.title {
+  display: block !important;
+  width: 100%;
+  text-align: left !important;
+}
+
+.project-detail [class*="table-wrapper"] {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+/* LUCID local project video */
+.project-detail .lucid-video-wrapper video,
+.project-detail .lucid-local-video {
+  display: block;
+  width: 100% !important;
+  aspect-ratio: 16 / 9;
+  height: auto !important;
+  border-radius: 10px;
+  background: #0c111a;
+  box-shadow: 0 10px 26px rgba(23, 32, 51, 0.08);
+}
+
+@media (max-width: 780px) {
+  .project-detail .shareverse-demo-grid {
+    width: 100% !important;
+    margin-top: 14px !important;
+    margin-left: 0 !important;
+    gap: 16px !important;
+    transform: none !important;
+  }
+
+  .project-detail .shareverse-demo-card {
+    padding: 12px !important;
+    border-radius: 8px;
+  }
+
+  .project-detail .shareverse-demo-card h3 {
+    margin-bottom: 8px !important;
+    font-size: 0.92rem !important;
+  }
+
+  .project-detail .shareverse-demo-stills,
+  .project-detail .shareverse-demo-media {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    align-items: start;
+  }
+
+  .project-detail .shareverse-demo-stills figure > img,
+  .project-detail .shareverse-demo-media figure > img {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    object-fit: contain;
+  }
+
+  .project-detail .shareverse-demo-media video {
+    width: 100% !important;
+    aspect-ratio: 16 / 9;
+  }
+
+  .project-detail .shareverse-demo-card figure > figcaption {
+    margin-top: 3px !important;
+    font-size: 0.66rem !important;
+    line-height: 1.3 !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .project-detail > section.hero:first-of-type h1.publication-title {
+    margin-bottom: 14px !important;
+    font-size: clamp(1.42rem, 5.8vw, 1.72rem) !important;
+    line-height: 1.27 !important;
+  }
+
+  .project-detail h2.title {
+    padding-bottom: 8px !important;
+    font-size: 1.12rem !important;
+  }
+
+  .project-detail .content {
+    font-size: 0.915rem !important;
+  }
+
+  /* FS-DVS figures were min-width:680px clipped inside overflow:hidden */
+  .project-detail .fsdvs-figure,
+  .project-detail .fsdvs-figure--wide {
+    overflow: visible !important;
+  }
+
+  .project-detail .fsdvs-figure img,
+  .project-detail .fsdvs-mechanism-grid .fsdvs-figure img,
+  .project-detail .fsdvs-analysis-grid .fsdvs-figure img {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  /* LUCID: keep comparison grids dense instead of a 16k-px page */
+  .project-detail .lucid-control-gallery {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  .project-detail .lucid-control-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  .project-detail .lucid-control-panel {
+    padding: 0.6rem !important;
+  }
+
+  .project-detail .lucid-result-grid-6,
+  .project-detail .lucid-result-grid-5,
+  .project-detail .lucid-result-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px 10px !important;
+  }
+
+  .project-detail .lucid-mini-caption {
+    margin-top: 4px !important;
+    font-size: 0.62rem !important;
+    line-height: 1.3 !important;
+  }
+
+  .project-detail .lucid-result-stack {
+    margin-bottom: 12px !important;
+  }
+}
+
+/* paper tables: calm typography and lighter highlight palette */
+.project-detail .paper-table {
+  font-size: 0.78rem !important;
+}
+
+.project-detail .paper-table th,
+.project-detail .paper-table td {
+  padding: 0.44rem 0.58rem !important;
+}
+
+.project-detail .paper-table .best {
+  background: #dff1ef !important;
+  color: #0b5e63 !important;
+}
+
+.project-detail .paper-table .second {
+  background: #eef4f8 !important;
+  color: #294453 !important;
+}
+
+.project-detail .table-wrapper {
+  border: 1px solid #e7edf2;
+  border-radius: 8px;
+  background: #fff;
+}
+
+/* ---------- Image captions: clean academic style, no boxed callout ---------- */
+.project-detail figcaption {
+  display: block;
+  margin: 10px 0 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #5c6b7a !important;
+  font-family: inherit !important;
+  font-size: 0.82rem !important;
+  font-weight: 400 !important;
+  line-height: 1.6 !important;
+  letter-spacing: 0 !important;
+  text-align: left !important;
+}
+
+.project-detail figcaption strong {
+  color: #33485b !important;
+  font-weight: 650 !important;
+  letter-spacing: 0 !important;
+}
+
+.project-detail figcaption.lucid-teaser-caption {
+  max-width: 860px;
+  margin-top: 12px !important;
+  color: #516172 !important;
+  font-size: 0.86rem !important;
+  line-height: 1.65 !important;
+}
+
+.project-detail .lucid-mini-caption {
+  margin-top: 6px !important;
+  color: #526273 !important;
+  font-size: 0.82rem !important;
+  font-weight: 500;
+  line-height: 1.35 !important;
+  letter-spacing: 0 !important;
+  text-align: center !important;
+}
+
+@media (max-width: 760px) {
+  .project-detail figcaption,
+  .project-detail .shareverse-demo-card figure > figcaption {
+    margin-top: 8px !important;
+    font-size: 0.78rem !important;
+    line-height: 1.55 !important;
+  }
+
+  .project-detail figcaption.lucid-teaser-caption {
+    margin-top: 10px !important;
+    font-size: 0.8rem !important;
+  }
+
+  .project-detail .lucid-mini-caption {
+    margin-top: 5px !important;
+    font-size: 0.7rem !important;
+    line-height: 1.3 !important;
+  }
+}
