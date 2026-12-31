@@ -54,8 +54,11 @@ src/
   fragments/*.html        Body markup for each project page (one file per project)
   fragments/about-body.html, team-body.html  Body markup for About / Team
   scripts/featured.ts, gallery.ts  Carousel / lightbox behaviour
-  styles/lab.css          Main stylesheet (homepage + project page styles)
-  styles/lab-content.css  Styles for About / Team content
+  styles/lab.css          Single stylesheet: base/home/project/content styles; imports
+                          styles/vendor/bulma.css (tree-shaken Bulma) and styles/icons.css
+                          (inline SVG icon masks, no webfont/JS icon bundle)
+  styles/vendor/bulma.css Pruned Bulma subset (only classes used by the site)
+  styles/icons.css        FontAwesome/Academicons icons as CSS mask data-URIs
 ```
 
 ## Editing content
@@ -65,8 +68,8 @@ src/
   referenced with root-relative paths, e.g. `/projects/PAGS_fig/teaser.webp`.
   A project gets its own page when it is listed in `projectPages` in `src/data/projects.ts`
   (route `/projects/<slug>/`); slug names are lowercase.
-- **About / Team**: edit `src/fragments/about-body.html` / `team-body.html`; shared
-  styles live in `src/styles/lab-content.css`.
+- **About / Team**: edit `src/fragments/about-body.html` / `team-body.html`; their
+  styles are part of `src/styles/lab.css`.
 - **Images / PDFs**: add them under `public/...` and reference them as `/...`.
 
 ## Old URLs
