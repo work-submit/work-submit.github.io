@@ -4852,3 +4852,310 @@ img {
   }
 }
 
+
+/* ==========================================================================
+   7. Mobile refinement pass (whole lab site) + subtle footer visitor badge
+   ========================================================================== */
+.footer-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.footer-visitor {
+  display: inline-flex;
+  opacity: 0.72;
+  border: 1px solid rgba(223, 231, 239, 0.16);
+  border-radius: 4px;
+  overflow: hidden;
+  line-height: 0;
+  filter: saturate(0.82);
+  transition: opacity 150ms ease;
+}
+
+.footer-visitor:hover {
+  opacity: 1;
+}
+
+.footer-visitor img {
+  display: block;
+  width: 140px;
+  height: auto;
+}
+
+@media (max-width: 760px) {
+  /* Home hero */
+  .lab-hero {
+    gap: 20px;
+    padding-top: 32px;
+    padding-bottom: 28px;
+  }
+
+  .hero-copy .eyebrow {
+    margin-bottom: 10px;
+    font-size: 0.66rem;
+    line-height: 1.5;
+    letter-spacing: 0.08em;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(2.15rem, 9.5vw, 2.5rem) !important;
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+  }
+
+  .hero-lede {
+    margin-top: 14px;
+    font-size: 0.94rem;
+    line-height: 1.62;
+  }
+
+  .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 22px;
+  }
+
+  .hero-actions .button-primary,
+  .hero-actions .button-secondary {
+    justify-content: center;
+    width: 100%;
+    min-height: 40px;
+    padding: 0 12px;
+    font-size: 0.85rem;
+  }
+
+  .hero-visual {
+    border-radius: 8px;
+  }
+
+  /* Research highlights */
+  .featured-results {
+    padding: 26px 0 32px !important;
+  }
+
+  .featured-heading {
+    margin-bottom: 14px;
+  }
+
+  .featured-heading h2 {
+    font-size: 1.36rem;
+  }
+
+  .featured-media {
+    height: 210px !important;
+  }
+
+  .featured-caption {
+    gap: 3px;
+    padding: 10px 12px;
+  }
+
+  .featured-caption strong {
+    font-size: 0.96rem;
+    line-height: 1.35;
+  }
+
+  .featured-caption p {
+    font-size: 0.78rem;
+    line-height: 1.45;
+  }
+
+  /* Project sections and cards */
+  .research-section {
+    padding: 34px 0 !important;
+  }
+
+  .section-heading {
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .section-heading h2 {
+    font-size: 1.36rem;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+
+  .section-heading > p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .project-grid {
+    gap: 14px;
+  }
+
+  .project-card {
+    border-radius: 8px;
+  }
+
+  .project-image {
+    aspect-ratio: 16 / 9;
+    padding: 4px;
+  }
+
+  .project-content {
+    gap: 6px;
+    padding: 12px 14px;
+  }
+
+  .project-meta {
+    gap: 4px 6px;
+    font-size: 0.64rem;
+    line-height: 1.4;
+  }
+
+  .project-content h3 {
+    font-size: 1.08rem;
+    line-height: 1.22;
+    letter-spacing: -0.01em;
+  }
+
+  .project-content p {
+    font-size: 0.84rem;
+    line-height: 1.45;
+  }
+
+  .project-content .project-title {
+    font-size: 0.8rem;
+    line-height: 1.45;
+  }
+
+  .project-summary {
+    -webkit-line-clamp: 2 !important;
+  }
+
+  .project-actions {
+    gap: 6px;
+    margin-top: 1px;
+  }
+
+  .project-link {
+    min-height: 28px;
+    padding: 0 8px;
+    font-size: 0.74rem;
+  }
+
+  /* Gallery */
+  .gallery-page {
+    width: min(100% - 28px, 1120px);
+    padding: 42px 0 52px;
+  }
+
+  .gallery-page__intro h1 {
+    font-size: 2.4rem;
+    line-height: 1;
+    letter-spacing: -0.055em;
+  }
+
+  .gallery-page__intro p {
+    margin-top: 14px;
+    font-size: 0.95rem;
+    line-height: 1.62;
+  }
+
+  .gallery-collection {
+    gap: 34px;
+    margin-top: 34px;
+  }
+
+  .gallery-story {
+    gap: 16px;
+  }
+
+  .gallery-story__meta {
+    margin-bottom: 6px;
+    font-size: 0.68rem;
+    letter-spacing: 0.09em;
+  }
+
+  .gallery-story__copy h2 {
+    font-size: 1.4rem;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+  }
+
+  .gallery-story__copy > p:not(.gallery-story__meta) {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    line-height: 1.62;
+  }
+
+  .gallery-inline-link {
+    font-size: 0.78rem;
+  }
+
+  /* Members / News content pages */
+  .custom-research-wrapper .unified-heading-block {
+    margin-top: 22px !important;
+    margin-bottom: 12px !important;
+    font-size: 1.02rem !important;
+    letter-spacing: 0.06em !important;
+  }
+
+  .custom-research-wrapper .intro-text-block {
+    font-size: 0.93rem !important;
+    line-height: 1.68 !important;
+    padding: 13px 14px !important;
+  }
+
+  .custom-research-wrapper .timeline-item-row {
+    padding: 12px 12px 12px 14px !important;
+  }
+
+  .custom-research-wrapper .news-content-text {
+    font-size: 0.92rem !important;
+    line-height: 1.58 !important;
+  }
+
+  .custom-research-wrapper .team-grid-block {
+    gap: 18px 12px !important;
+    margin-bottom: 14px !important;
+  }
+
+  .custom-research-wrapper .member-avatar {
+    width: 100px !important;
+    height: 100px !important;
+    margin-bottom: 9px !important;
+  }
+
+  .custom-research-wrapper .member-name {
+    font-size: 0.98rem !important;
+  }
+
+  .custom-research-wrapper .member-title {
+    font-size: 0.78rem !important;
+  }
+
+  .custom-research-wrapper .alumni-item {
+    padding: 13px 14px !important;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    gap: 18px;
+    padding: 28px 0 18px;
+  }
+
+  .footer-side {
+    align-items: flex-start;
+  }
+
+  .footer-visitor img {
+    width: 124px;
+  }
+
+  .template-credit {
+    padding-bottom: 22px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 680px) {
+  .tag-list {
+    display: none !important;
+  }
+}
